@@ -3,6 +3,7 @@ import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import assembly_space as A
 import brand as B
+import hero
 
 HERE=os.path.dirname(os.path.abspath(__file__))
 ms=A.ranked()
@@ -39,14 +40,13 @@ html=f"""<!doctype html><html><head><meta charset=utf-8><title>Love.fund design 
 {B.HEAD}
 {B.social("/","Love.fund design space explorer","From savings circles to onchain funding: 50 mechanisms scored and ranked. Pick what matters to you and watch the ranking change.")}
 <style>{B.CSS}
-body{{font-size:18px;line-height:1.4;letter-spacing:-.01em;padding:0 24px 80px;max-width:1148px;margin:0 auto}}
+body{{font-size:18px;line-height:1.4;letter-spacing:-.01em;margin:0}}
+main{{max-width:1148px;margin:0 auto;padding:40px 24px 80px}}
 nav{{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}}
-h1{{font-size:clamp(38px,6.4vw,72px);line-height:1.05;letter-spacing:-.03em;font-weight:500;text-align:center;max-width:900px;margin:56px auto 28px;text-wrap:balance;isolation:isolate}}
 .hl{{position:relative;white-space:nowrap}}
 .hl::before{{content:"";position:absolute;z-index:-1;inset:.18em -.1em .08em;background:var(--blush);clip-path:polygon(1% 6%,99% 0,100% 88%,96% 100%,2% 95%,0 40%)}}
 h2{{font-size:32px;line-height:1.3;letter-spacing:-.03em;font-weight:500;margin:56px 0 16px}}
 b{{font-weight:600}}
-.sub{{max-width:720px;margin:0 auto 48px;text-align:center}}
 .tablewrap{{overflow-x:auto;border:1px solid var(--brown);border-top:4px double var(--brown);border-bottom:4px double var(--brown)}}
 table{{border-collapse:collapse;width:100%;font-size:16px}}
 th{{font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:0;text-transform:uppercase;text-align:left;border-bottom:1px solid var(--brown);padding:12px}}
@@ -58,7 +58,7 @@ tbody tr:last-child td{{border-bottom:0}}
 td.d{{font-weight:600}}
 td.fit{{font-size:19px;font-weight:700}}
 tr.row{{cursor:pointer}}
-tr.row:hover{{background:var(--blush) !important;color:var(--brown) !important}}
+tr.row:hover td{{background:rgba(0,0,0,.1)}}
 #panel{{position:fixed;right:0;top:0;height:100%;width:min(480px,94vw);background:var(--beige);border-left:4px double var(--brown);padding:32px 28px 48px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .22s ease,visibility .22s;z-index:50}}
 #panel.open{{transform:none;visibility:visible}}
 #panel .x{{position:absolute;right:20px;top:14px;cursor:pointer;font-size:30px;line-height:1}}
@@ -85,12 +85,11 @@ tr.row:hover{{background:var(--blush) !important;color:var(--brown) !important}}
 .sld input{{width:100%;accent-color:var(--orange)}}
 #resetS{{border:3px double var(--brown);padding:6px 16px;font-size:16px;justify-self:start}}
 #resetS:hover{{background:var(--blush)}}
-@media(max-width:600px){{body{{padding:0 16px 56px}}h1{{margin-top:28px}}.lockup{{height:22px}}.btn{{font-size:14px;padding:7px 10px}}}}
+@media(max-width:600px){{main{{padding:24px 16px 56px}}.lockup{{height:22px}}.btn{{font-size:14px;padding:7px 10px}}}}
 @media(prefers-reduced-motion:reduce){{#panel,#overlay{{transition:none}}}}
-</style></head><body>
-<nav>{B.LOCKUP}<a class=btn href="space3d.html">Compare dimensions \u2192</a></nav>
-<h1>Love.fund <span class=hl>design space</span> explorer</h1>
-<p class=sub>Pick what matters most to you and the ranking updates. <b>Click any column header</b> for what it means. <b>Click any row</b> for detail and what a pilot would look like.</p>
+{hero.CSS}</style></head><body>
+{hero.HTML}
+<main>
 <div id=controls>
   <div class=ctl-row>
     <label>What matters most?</label>
@@ -129,6 +128,7 @@ tr.row:hover{{background:var(--blush) !important;color:var(--brown) !important}}
 </div>
 <h2>Ranked by FIT</h2>
 <div class=tablewrap><table><thead><tr>{th('fit','FIT')}<th>mechanism</th><th>era</th>{th('qual','qual')}{th('synt','synt')}{th('pmf','pmf')}{th('dist','dist')}{th('drill','DRILL')}</tr></thead><tbody id=tbody></tbody></table></div>
+</main>
 <div id=overlay></div>
 <div id=panel><span class=x id=closeb>\u00d7</span><div id=pbody></div></div>
 <script>
@@ -148,7 +148,7 @@ function fitScore(r){{let ws=0,fs=0;for(const [k] of SLIDERS){{const imp=Math.ab
   // zeroes a strong mechanism just because one axis is opposite. pref=1 (nothing picked) -> x1.
   const mult = ws>0 ? (0.5 + pref*0.8) : 1.0;
   return +(r.scores.drill*mult).toFixed(1);}}
-function render(){{const scored=Object.keys(ROWS).map(id=>({{id,r:ROWS[id],fit:fitScore(ROWS[id])}}));scored.sort((a,b)=>b.fit-a.fit);const max=scored[0].fit,min=scored[scored.length-1].fit;const tb=document.getElementById('tbody');tb.innerHTML='';scored.forEach(o=>{{const r=o.r,s=r.scores,h=heat((o.fit-min)/((max-min)||1));const tr=document.createElement('tr');tr.className='row';tr.dataset.id=o.id;tr.style.background=h.bg;tr.style.color=h.ink;tr.innerHTML=`<td class=fit>${{o.fit.toFixed(1)}}</td><td>${{r.name}}</td><td>${{r.era}}</td><td>${{s.potential}}</td><td>${{s.syntropy.toFixed(2)}}</td><td>${{s.pmf_reach.toFixed(2)}}</td><td>${{s.distribution.toFixed(2)}}</td><td class=d>${{s.drill.toFixed(1)}}</td>`;tr.onclick=()=>openRow(r,s);tb.appendChild(tr);}});}}
+function render(){{const scored=Object.keys(ROWS).map(id=>({{id,r:ROWS[id],fit:fitScore(ROWS[id])}}));scored.sort((a,b)=>b.fit-a.fit);const max=scored[0].fit,min=scored[scored.length-1].fit;const tb=document.getElementById('tbody');tb.innerHTML='';scored.forEach(o=>{{const r=o.r,s=r.scores,h=heat((o.fit-min)/((max-min)||1));const tr=document.createElement('tr');tr.className='row';tr.dataset.id=o.id;tr.style.background=h.bg;tr.style.color=h.ink;tr.innerHTML=`<td class=fit>${{o.fit.toFixed(1)}}</td><td>${{r.name}}</td><td>${{r.era}}</td><td>${{s.potential}}</td><td>${{s.syntropy.toFixed(2)}}</td><td>${{s.pmf_reach.toFixed(2)}}</td><td>${{s.distribution.toFixed(2)}}</td><td class=d>${{s.drill.toFixed(1)}}</td>`;tr.onclick=()=>openRow(r,s);tb.appendChild(tr);}});hero.update(scored);}}
 function openP(html){{pbody.innerHTML=html;panel.classList.add('open');overlay.classList.add('open');}}
 function closeP(){{panel.classList.remove('open');overlay.classList.remove('open');}}
 document.getElementById('closeb').onclick=closeP;overlay.onclick=closeP;
@@ -167,6 +167,7 @@ function openRow(r,s){{
   h+=`<div class=scrow><span>DRILL</span><b>${{s.drill.toFixed(1)}}</b></div>`;
   openP(h);
 }}
+{hero.JS}
 buildSliders(); render();
 document.getElementById('preset').onchange=e=>applyPreset(e.target.value);
 document.getElementById('advToggle').onclick=()=>{{const sl=document.getElementById('sliders');sl.classList.toggle('hidden');document.getElementById('advToggle').textContent=sl.classList.contains('hidden')?'advanced \u25be':'advanced \u25b4';}};

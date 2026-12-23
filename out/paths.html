@@ -6,8 +6,8 @@
 <meta name=description content="From savings circles to onchain funding: 50 mechanisms scored and ranked. Pick what matters to you and watch the ranking change."><link rel=canonical href="https://explore.love.fund/">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Love.Fund"><meta property="og:url" content="https://explore.love.fund/">
 <meta property="og:title" content="Love.fund design space explorer"><meta property="og:description" content="From savings circles to onchain funding: 50 mechanisms scored and ranked. Pick what matters to you and watch the ranking change.">
-<meta property="og:image" content="https://explore.love.fund/out/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Love.Fund: 50 ways to fund what matters, ranked">
-<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Love.fund design space explorer"><meta name="twitter:description" content="From savings circles to onchain funding: 50 mechanisms scored and ranked. Pick what matters to you and watch the ranking change."><meta name="twitter:image" content="https://explore.love.fund/out/og.png"><meta name="twitter:image:alt" content="Love.Fund: 50 ways to fund what matters, ranked">
+<meta property="og:image" content="https://explore.love.fund/out/og.png"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Love.fund design space explorer: a constellation graph of 50 funding mechanisms over dithered hills">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="Love.fund design space explorer"><meta name="twitter:description" content="From savings circles to onchain funding: 50 mechanisms scored and ranked. Pick what matters to you and watch the ranking change."><meta name="twitter:image" content="https://explore.love.fund/out/og.png"><meta name="twitter:image:alt" content="Love.fund design space explorer: a constellation graph of 50 funding mechanisms over dithered hills">
 <style>
 :root{--orange:#C9481D;--beige:#FAF1DB;--brown:#261103;--green:#E2F0DB;--blush:#F5D6C2;
 --moss:#6A9318;--ballpoint:#227498;--brass:#8E7C00;--carbon:#3E4374;
@@ -22,14 +22,13 @@ select,button{font-family:var(--serif);color:var(--brown);background:var(--beige
 .btn{display:inline-block;font-size:16px;line-height:1.4;padding:8px 16px;text-decoration:none;white-space:nowrap;background:var(--orange);color:#fff;border:1px solid var(--brown);box-shadow:3px 3px 0 var(--brown)}
 .btn:hover{background:var(--brown)}
 
-body{font-size:18px;line-height:1.4;letter-spacing:-.01em;padding:0 24px 80px;max-width:1148px;margin:0 auto}
+body{font-size:18px;line-height:1.4;letter-spacing:-.01em;margin:0}
+main{max-width:1148px;margin:0 auto;padding:40px 24px 80px}
 nav{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}
-h1{font-size:clamp(38px,6.4vw,72px);line-height:1.05;letter-spacing:-.03em;font-weight:500;text-align:center;max-width:900px;margin:56px auto 28px;text-wrap:balance;isolation:isolate}
 .hl{position:relative;white-space:nowrap}
 .hl::before{content:"";position:absolute;z-index:-1;inset:.18em -.1em .08em;background:var(--blush);clip-path:polygon(1% 6%,99% 0,100% 88%,96% 100%,2% 95%,0 40%)}
 h2{font-size:32px;line-height:1.3;letter-spacing:-.03em;font-weight:500;margin:56px 0 16px}
 b{font-weight:600}
-.sub{max-width:720px;margin:0 auto 48px;text-align:center}
 .tablewrap{overflow-x:auto;border:1px solid var(--brown);border-top:4px double var(--brown);border-bottom:4px double var(--brown)}
 table{border-collapse:collapse;width:100%;font-size:16px}
 th{font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:0;text-transform:uppercase;text-align:left;border-bottom:1px solid var(--brown);padding:12px}
@@ -41,7 +40,7 @@ tbody tr:last-child td{border-bottom:0}
 td.d{font-weight:600}
 td.fit{font-size:19px;font-weight:700}
 tr.row{cursor:pointer}
-tr.row:hover{background:var(--blush) !important;color:var(--brown) !important}
+tr.row:hover td{background:rgba(0,0,0,.1)}
 #panel{position:fixed;right:0;top:0;height:100%;width:min(480px,94vw);background:var(--beige);border-left:4px double var(--brown);padding:32px 28px 48px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .22s ease,visibility .22s;z-index:50}
 #panel.open{transform:none;visibility:visible}
 #panel .x{position:absolute;right:20px;top:14px;cursor:pointer;font-size:30px;line-height:1}
@@ -68,12 +67,39 @@ tr.row:hover{background:var(--blush) !important;color:var(--brown) !important}
 .sld input{width:100%;accent-color:var(--orange)}
 #resetS{border:3px double var(--brown);padding:6px 16px;font-size:16px;justify-self:start}
 #resetS:hover{background:var(--blush)}
-@media(max-width:600px){body{padding:0 16px 56px}h1{margin-top:28px}.lockup{height:22px}.btn{font-size:14px;padding:7px 10px}}
+@media(max-width:600px){main{padding:24px 16px 56px}.lockup{height:22px}.btn{font-size:14px;padding:7px 10px}}
 @media(prefers-reduced-motion:reduce){#panel,#overlay{transition:none}}
+
+#hero{position:relative;overflow:hidden;background:var(--brown);color:var(--beige);border-bottom:6px double var(--beige);outline:1px solid var(--brown)}
+#hero canvas{position:absolute;left:0;top:0;width:100%;height:100%}
+#land{image-rendering:pixelated}
+#hero nav,.herogrid,#eras{position:relative;max-width:1148px;margin:0 auto;padding-left:24px;padding-right:24px;pointer-events:none}
+#hero nav a{pointer-events:auto}
+#hero .btn{border-color:var(--beige);box-shadow:3px 3px 0 var(--beige)}
+#hero .btn:hover{background:var(--beige);color:var(--brown)}
+.herogrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:32px;min-height:540px}
+.herotext{padding:32px 0 215px}
+#hero h1{font-size:clamp(44px,6.6vw,84px);line-height:1.14;letter-spacing:-.035em;font-weight:500;margin:0 0 24px;isolation:isolate}
+#hero .hl{color:var(--brown)}
+#hero .hl::before{inset:.24em -.08em .1em}
+.herotext p{margin:0;max-width:440px}
+#gbox{margin:8px 0 165px}
+#eras{display:flex;flex-wrap:wrap;gap:6px 18px;padding-top:10px;padding-bottom:12px;font-size:14px}
+#eras::before{content:"";position:absolute;z-index:-1;inset:0 -100vw;background:var(--brown);border-top:1px solid var(--beige)}
+#eras{z-index:1}
+#eras i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px}
+#eras .key{margin-left:auto}
+#gtip{position:absolute;display:none;z-index:2;pointer-events:none;background:var(--beige);color:var(--brown);border:3px double var(--brown);padding:6px 12px;font-size:15px;white-space:nowrap}
+#gtip b{color:var(--orange)}
+@media(max-width:800px){.herogrid{grid-template-columns:1fr;gap:8px}.herotext{padding:20px 0 0}#gbox{height:320px;margin:0 0 90px}#hero nav,.herogrid,#eras{padding-left:16px;padding-right:16px}#eras .key{margin-left:0}}
 </style></head><body>
+<header id=hero><canvas id=land aria-hidden=true></canvas><canvas id=graph role=img aria-label="Graph of the 50 mechanisms, linking similar designs. The table below lists the same data."></canvas>
 <nav><svg class=lockup viewBox="0 0 1049 145" role=img aria-label="Love.Fund"><path fill="currentColor" d="M 0.4 51.2 L 0.4 50.7 L 0.4 50.4 L 0.5 50 L 0.6 49.7 L 0.8 49.4 L 0.9 49.1 L 1.1 48.9 L 38.1 12.4 L 38.4 12.2 L 38.6 12.1 L 38.9 11.9 L 39.3 11.8 L 39.6 11.8 L 40 11.7 L 40.4 11.7 L 40.9 11.8 L 41.3 11.9 L 41.8 11.9 L 42.4 12.1 L 42.9 12.2 L 43.5 12.4 L 44.1 12.7 L 44.8 12.9 L 45.5 13.2 L 46.2 13.5 L 46.9 13.9 L 47.6 14.3 L 48.4 14.7 L 49.2 15.2 L 50.1 15.6 L 50.9 16.1 L 51.8 16.7 L 52.7 17.2 L 53.6 17.8 L 54.5 18.5 L 55.5 19.1 L 56.5 19.8 L 57.5 20.5 L 58.5 21.2 L 59.5 22 L 60.6 22.8 L 61.6 23.6 L 62.7 24.4 L 63.8 25.3 L 64.9 26.2 L 66.1 27.1 L 67.2 28 L 68.4 29 L 69.5 29.9 L 70.7 30.9 L 71.9 31.9 L 73.1 33 L 74.3 34 L 75.5 35.1 L 76.7 36.2 L 77.9 37.3 L 79.1 38.4 L 80.3 39.5 L 81.6 40.6 L 82.8 41.8 L 84 43 L 85.2 44.1 L 86.5 45.3 L 87.7 46.5 L 88.9 47.7 L 90.1 48.9 L 91.4 50.2 L 92.6 51.4 L 93.8 52.6 L 95 53.8 L 96.2 55.1 L 97.4 56.3 L 98.6 57.6 L 99.7 58.8 L 100.9 60.1 L 102 61.3 L 103.2 62.6 L 104.3 63.8 L 105.4 65.1 L 106.5 66.3 L 107.6 67.5 L 108.6 68.8 L 109.7 70 L 110.7 71.2 L 111.7 72.4 L 112.7 73.6 L 113.7 74.8 L 114.6 76 L 115.6 77.1 L 116.5 78.3 L 117.4 79.4 L 118.2 80.5 L 119.1 81.7 L 119.9 82.8 L 120.7 83.8 L 121.5 84.9 L 122.2 85.9 L 122.9 87 L 123.6 88 L 124.3 89 L 124.9 89.9 L 125.5 90.9 L 126.1 91.8 L 126.7 92.7 L 127.2 93.6 L 127.7 94.5 L 128.2 95.3 L 128.6 96.1 L 129 96.9 L 129.4 97.6 L 129.7 98.4 L 130 99.1 L 130.3 99.8 L 130.6 100.4 L 130.8 101 L 131 101.6 L 131.1 102.2 L 131.2 102.7 L 131.3 103.2 L 131.4 103.7 L 131.4 104.2 L 131.4 104.6 L 131.4 105 L 131.3 105.3 L 131.2 105.6 L 131.1 105.9 L 130.9 106.2 L 130.7 106.4 L 93.7 142.9 L 93.5 143.1 L 93.2 143.2 L 92.9 143.4 L 92.6 143.5 L 92.2 143.5 L 91.9 143.6 L 91.4 143.6 L 91 143.5 L 90.5 143.5 L 90 143.4 L 89.5 143.2 L 88.9 143.1 L 88.3 142.9 L 87.7 142.7 L 87 142.4 L 86.4 142.1 L 85.7 141.8 L 84.9 141.4 L 84.2 141 L 83.4 140.6 L 82.6 140.2 L 81.8 139.7 L 80.9 139.2 L 80.1 138.6 L 79.2 138.1 L 78.2 137.5 L 77.3 136.9 L 76.3 136.2 L 75.4 135.5 L 74.4 134.8 L 73.3 134.1 L 72.3 133.3 L 71.3 132.5 L 70.2 131.7 L 69.1 130.9 L 68 130 L 66.9 129.2 L 65.8 128.2 L 64.6 127.3 L 63.5 126.4 L 62.3 125.4 L 61.1 124.4 L 60 123.4 L 58.8 122.4 L 57.6 121.3 L 56.4 120.2 L 55.1 119.2 L 53.9 118.1 L 52.7 117 L 51.5 115.8 L 50.3 114.7 L 49 113.5 L 47.8 112.4 L 46.6 111.2 L 45.3 110 L 44.1 108.8 L 42.9 107.6 L 41.7 106.4 L 40.5 105.2 L 39.2 103.9 L 38 102.7 L 36.8 101.5 L 35.6 100.2 L 34.4 99 L 33.3 97.8 L 32.1 96.5 L 30.9 95.2 L 29.8 94 L 28.7 92.8 L 27.5 91.5 L 26.4 90.3 L 25.3 89 L 24.3 87.8 L 23.2 86.6 L 22.1 85.4 L 21.1 84.1 L 20.1 82.9 L 19.1 81.7 L 18.2 80.5 L 17.2 79.4 L 16.3 78.2 L 15.4 77 L 14.5 75.9 L 13.6 74.8 L 12.8 73.7 L 11.9 72.6 L 11.1 71.5 L 10.4 70.4 L 9.6 69.4 L 8.9 68.4 L 8.2 67.4 L 7.5 66.4 L 6.9 65.4 L 6.3 64.4 L 5.7 63.5 L 5.2 62.6 L 4.6 61.7 L 4.1 60.9 L 3.7 60 L 3.2 59.2 L 2.8 58.4 L 2.5 57.7 L 2.1 57 L 1.8 56.2 L 1.5 55.6 L 1.3 54.9 L 1.1 54.3 L 0.9 53.7 L 0.7 53.1 L 0.6 52.6 L 0.5 52.1 L 0.4 51.6 L 0.4 51.2 Z M 0.4 51.2 M 85.2 28.9 L 85.2 28.6 L 85.2 28.3 L 85.3 28.1 L 85.3 27.9 L 85.4 27.7 L 85.5 27.5 L 85.7 27.4 L 110.4 3 L 110.5 2.9 L 110.7 2.8 L 110.9 2.7 L 111.1 2.7 L 111.3 2.6 L 111.6 2.6 L 111.9 2.6 L 112.2 2.6 L 112.5 2.7 L 112.8 2.7 L 113.2 2.8 L 113.5 2.9 L 113.9 3.1 L 114.4 3.2 L 114.8 3.4 L 115.2 3.6 L 115.7 3.8 L 116.2 4 L 116.7 4.3 L 117.2 4.6 L 117.8 4.9 L 118.3 5.2 L 118.9 5.5 L 119.5 5.9 L 120.1 6.3 L 120.7 6.7 L 121.3 7.1 L 121.9 7.5 L 122.6 8 L 123.2 8.4 L 123.9 8.9 L 124.6 9.4 L 125.3 10 L 126 10.5 L 126.8 11.1 L 127.5 11.6 L 128.2 12.2 L 129 12.8 L 129.7 13.5 L 130.5 14.1 L 131.3 14.7 L 132.1 15.4 L 132.8 16.1 L 133.6 16.8 L 134.4 17.5 L 135.2 18.2 L 136 18.9 L 136.9 19.6 L 137.7 20.4 L 138.5 21.1 L 139.3 21.9 L 140.1 22.6 L 140.9 23.4 L 142.6 25 L 143.4 25.8 L 144.2 26.6 L 145 27.4 L 146.7 29 L 147.5 29.8 L 148.3 30.7 L 149.1 31.5 L 149.8 32.3 L 150.6 33.2 L 151.4 34 L 152.2 34.8 L 153 35.7 L 153.7 36.5 L 154.4 37.3 L 155.2 38.2 L 155.9 39 L 156.6 39.8 L 157.4 40.6 L 158 41.4 L 158.7 42.2 L 159.4 43 L 160.1 43.8 L 160.7 44.6 L 161.4 45.4 L 162 46.2 L 162.6 47 L 163.2 47.7 L 163.8 48.5 L 164.3 49.2 L 164.9 50 L 165.4 50.7 L 165.9 51.4 L 166.4 52.1 L 166.9 52.8 L 167.3 53.4 L 167.8 54.1 L 168.2 54.7 L 168.6 55.4 L 169 56 L 169.4 56.6 L 169.7 57.2 L 170.1 57.8 L 170.4 58.3 L 170.7 58.9 L 170.9 59.4 L 171.2 59.9 L 171.4 60.4 L 171.6 60.8 L 171.8 61.3 L 172 61.7 L 172.1 62.1 L 172.2 62.5 L 172.3 62.9 L 172.4 63.3 L 172.5 63.6 L 172.5 63.9 L 172.6 64.2 L 172.6 64.5 L 172.5 64.8 L 172.5 65 L 172.4 65.2 L 172.3 65.4 L 172.2 65.6 L 172.1 65.7 L 147.4 90.1 L 147.2 90.2 L 147.1 90.3 L 146.9 90.4 L 146.7 90.4 L 146.4 90.5 L 146.2 90.5 L 145.9 90.5 L 145.6 90.5 L 145.3 90.4 L 144.9 90.4 L 144.6 90.3 L 144.2 90.2 L 143.8 90 L 143.4 89.9 L 143 89.7 L 142.5 89.5 L 142 89.3 L 141.6 89.1 L 141.1 88.8 L 140.5 88.5 L 140 88.2 L 139.5 87.9 L 138.9 87.6 L 138.3 87.2 L 137.7 86.8 L 137.1 86.4 L 136.5 86 L 135.8 85.6 L 135.2 85.1 L 134.5 84.7 L 133.8 84.2 L 133.1 83.7 L 132.4 83.1 L 131.7 82.6 L 131 82 L 130.3 81.5 L 129.5 80.9 L 128.8 80.3 L 128 79.6 L 127.2 79 L 126.5 78.4 L 125.7 77.7 L 124.9 77 L 124.1 76.3 L 123.3 75.6 L 122.5 74.9 L 121.7 74.2 L 120.9 73.5 L 120.1 72.7 L 119.3 72 L 118.5 71.2 L 117.6 70.4 L 116.8 69.7 L 116 68.9 L 115.2 68.1 L 114.4 67.3 L 113.5 66.5 L 112.7 65.7 L 111.9 64.9 L 111.1 64.1 L 110.3 63.2 L 109.5 62.4 L 108.7 61.6 L 107.1 59.9 L 106.3 59.1 L 105.6 58.2 L 104.8 57.4 L 104.1 56.6 L 103.3 55.8 L 102.6 54.9 L 101.8 54.1 L 101.1 53.3 L 100.4 52.5 L 99.7 51.6 L 99 50.8 L 98.3 50 L 97.7 49.2 L 97 48.4 L 96.4 47.7 L 95.8 46.9 L 95.2 46.1 L 94.6 45.4 L 94 44.6 L 93.4 43.9 L 92.9 43.1 L 92.4 42.4 L 91.9 41.7 L 91.4 41 L 90.9 40.3 L 90.4 39.7 L 90 39 L 89.5 38.3 L 89.1 37.7 L 88.8 37.1 L 88.4 36.5 L 88 35.9 L 87.7 35.3 L 87.4 34.8 L 87.1 34.2 L 86.8 33.7 L 86.6 33.2 L 86.3 32.7 L 86.1 32.2 L 85.9 31.8 L 85.8 31.4 L 85.6 30.9 L 85.5 30.5 L 85.4 30.2 L 85.3 29.8 L 85.3 29.5 L 85.2 29.2 L 85.2 28.9 Z M 85.2 28.9 M 141.6 13.5 L 141.6 13.4 L 141.6 13.3 L 141.6 13.1 L 141.7 13 L 141.7 12.9 L 141.8 12.9 L 141.8 12.8 L 154.2 0.6 L 154.2 0.6 L 154.3 0.5 L 154.4 0.5 L 154.5 0.4 L 154.7 0.4 L 154.8 0.4 L 154.9 0.4 L 155.1 0.4 L 155.2 0.4 L 155.4 0.5 L 155.6 0.5 L 155.8 0.6 L 156 0.6 L 156.2 0.7 L 156.4 0.8 L 156.6 0.9 L 156.8 1 L 157.1 1.1 L 157.3 1.2 L 157.6 1.4 L 157.9 1.5 L 158.1 1.7 L 158.4 1.9 L 158.7 2 L 159 2.2 L 159.3 2.4 L 159.6 2.6 L 160 2.9 L 160.3 3.1 L 160.6 3.3 L 160.9 3.6 L 161.3 3.8 L 161.6 4.1 L 162 4.4 L 162.4 4.6 L 162.7 4.9 L 163.1 5.2 L 163.5 5.5 L 163.9 5.8 L 164.2 6.1 L 164.6 6.5 L 165 6.8 L 165.4 7.1 L 165.8 7.5 L 166.2 7.8 L 166.6 8.2 L 167 8.5 L 167.4 8.9 L 167.8 9.3 L 168.2 9.6 L 168.6 10 L 169.1 10.4 L 169.5 10.8 L 169.9 11.2 L 170.3 11.6 L 170.7 12 L 171.1 12.4 L 171.5 12.8 L 171.9 13.2 L 172.3 13.6 L 172.7 14 L 173.1 14.4 L 173.5 14.9 L 173.9 15.3 L 174.3 15.7 L 174.7 16.1 L 175.1 16.5 L 175.5 16.9 L 175.9 17.4 L 176.2 17.8 L 176.6 18.2 L 177 18.6 L 177.3 19 L 177.7 19.4 L 178 19.8 L 178.4 20.2 L 178.7 20.6 L 179 21 L 179.4 21.4 L 179.7 21.8 L 180 22.2 L 180.3 22.6 L 180.6 23 L 180.9 23.3 L 181.2 23.7 L 181.4 24.1 L 181.7 24.4 L 182 24.8 L 182.2 25.2 L 182.4 25.5 L 182.7 25.8 L 182.9 26.2 L 183.1 26.5 L 183.3 26.8 L 183.5 27.1 L 183.7 27.4 L 183.9 27.7 L 184 28 L 184.2 28.3 L 184.3 28.5 L 184.5 28.8 L 184.6 29.1 L 184.7 29.3 L 184.8 29.5 L 184.9 29.8 L 185 30 L 185.1 30.2 L 185.1 30.4 L 185.2 30.6 L 185.2 30.7 L 185.3 30.9 L 185.3 31.1 L 185.3 31.2 L 185.3 31.4 L 185.3 31.5 L 185.2 31.6 L 185.2 31.7 L 185.2 31.8 L 185.1 31.9 L 185 32 L 172.7 44.1 L 172.6 44.2 L 172.5 44.2 L 172.4 44.3 L 172.3 44.3 L 172.2 44.3 L 172.1 44.4 L 171.9 44.4 L 171.8 44.3 L 171.6 44.3 L 171.5 44.3 L 171.3 44.2 L 171.1 44.2 L 170.9 44.1 L 170.7 44.1 L 170.5 44 L 170.3 43.9 L 170 43.8 L 169.8 43.6 L 169.5 43.5 L 169.3 43.4 L 169 43.2 L 168.7 43.1 L 168.4 42.9 L 168.2 42.7 L 167.9 42.5 L 167.5 42.3 L 167.2 42.1 L 166.9 41.9 L 166.6 41.7 L 166.3 41.4 L 165.9 41.2 L 165.6 40.9 L 165.2 40.7 L 164.9 40.4 L 164.5 40.1 L 164.1 39.8 L 163.8 39.5 L 163.4 39.2 L 163 38.9 L 162.2 38.3 L 161.9 38 L 161.5 37.6 L 161.1 37.3 L 160.7 36.9 L 160.3 36.6 L 159.4 35.8 L 159 35.5 L 158.6 35.1 L 158.2 34.7 L 157.8 34.3 L 157 33.6 L 156.6 33.2 L 156.2 32.8 L 155.8 32.4 L 154.9 31.5 L 154.5 31.1 L 154.1 30.7 L 153.7 30.3 L 153.3 29.9 L 152.9 29.5 L 152.5 29.1 L 152.1 28.6 L 151.8 28.2 L 151.4 27.8 L 151 27.4 L 150.6 27 L 149.9 26.2 L 149.5 25.7 L 149.2 25.3 L 148.8 24.9 L 148.5 24.5 L 148.2 24.1 L 147.8 23.7 L 147.5 23.3 L 147.2 22.9 L 146.9 22.5 L 146.6 22.2 L 146.3 21.8 L 146 21.4 L 145.7 21 L 145.4 20.7 L 145.2 20.3 L 144.9 19.9 L 144.7 19.6 L 144.4 19.3 L 144.2 18.9 L 144 18.6 L 143.8 18.3 L 143.6 18 L 143.4 17.6 L 143.2 17.3 L 143 17 L 142.8 16.8 L 142.7 16.5 L 142.5 16.2 L 142.4 16 L 142.3 15.7 L 142.2 15.5 L 142.1 15.2 L 142 15 L 141.9 14.8 L 141.8 14.6 L 141.7 14.4 L 141.7 14.2 L 141.6 14 L 141.6 13.8 L 141.6 13.7 L 141.6 13.5 Z M 141.6 13.5 M 235.2 110.3 L 243.7 110.3 C 246.6 110.3 248.1 108.7 248.1 105.8 L 248.1 39.4 C 248.1 36.5 246.6 34.9 243.7 34.9 L 235.2 34.9 L 235.2 20.2 L 286.2 20.2 L 286.2 34.9 L 275.3 34.9 C 273.5 34.9 273.1 35.6 273.1 37.3 L 273.1 105.8 C 273.1 108.7 274.7 110.3 277.4 110.3 L 291.3 110.3 C 310.5 110.3 317.4 106.4 321.1 96.5 L 323.8 89.7 L 336.4 89.7 L 327.9 125 L 235.2 125 Z M 235.2 110.3 M 342.8 87.7 C 342.8 63.9 360.2 46.8 384.9 46.8 C 409.6 46.8 427 63.5 427 87 C 427 110.5 410.5 126.8 384.9 126.8 C 359.3 126.8 342.8 110.9 342.8 87.7 Z M 384.9 113.6 C 396.7 113.6 403 104 403 85.8 C 403 70.3 396 60 384.9 60 C 373.8 60 366.8 70.6 366.8 86.2 C 366.8 103.3 373.4 113.6 384.9 113.6 Z M 384.9 113.6 M 431.5 62.1 L 426.4 62.1 L 426.4 48.6 L 471.9 48.6 L 471.9 62.1 L 465.1 62.1 C 462.9 62.1 461.8 63.5 461.8 64.7 C 461.8 66.3 462.3 67.8 463.5 70.5 L 477.6 105.7 L 479.2 105.7 L 489.5 78.1 C 490.9 74.4 493.1 67.9 493.1 65.6 C 493.1 63.2 491.5 62.1 488.2 62.1 L 481.4 62.1 L 481.4 48.6 L 519.8 48.6 L 519.8 62.1 L 515.9 62.1 C 509.7 62.1 509 66 504.7 76.6 L 484.9 125 L 460.9 125 L 436.8 65.6 C 435.8 62.9 434.3 62.1 431.5 62.1 Z M 431.5 62.1 M 560.9 126.8 C 534.6 126.8 519.2 111.5 519.2 87.1 C 519.2 62.7 536.4 46.8 559.6 46.8 C 584.1 46.8 597.3 62.3 597.3 87.7 L 543.3 87.7 C 544 106.7 552.1 113.6 563.8 113.6 C 572.6 113.6 579.9 109.4 581.3 97.4 L 597.2 97.4 C 594.8 115.1 580.2 126.8 560.9 126.8 Z M 574.3 78.3 C 574.3 66.6 570.5 58.1 559.9 58.1 C 549.3 58.1 544.5 65.6 543.4 78.3 Z M 574.3 78.3 M 607.8 112.1 C 607.8 104.2 614.2 97.6 622.6 97.6 C 630.5 97.6 637 104.2 637 112.1 C 637 120 630.4 126.8 622.6 126.8 C 614.4 126.8 607.8 120.3 607.8 112.1 Z M 607.8 112.1 M 647.2 110.3 L 655.7 110.3 C 658.5 110.3 660 108.7 660 105.8 L 660 39.4 C 660 36.5 658.5 34.9 655.7 34.9 L 647.2 34.9 L 647.2 20.2 L 737.7 20.2 L 746.7 50.7 L 734.1 50.7 L 732.2 47 C 728.4 39.7 723.5 34.9 707.8 34.9 L 687.3 34.9 C 685.5 34.9 685 35.6 685 37.3 L 685 63.5 L 699.6 63.5 C 705.8 63.5 707.6 62 707.6 56.6 L 707.6 51.2 L 721.6 51.2 L 721.6 89.5 L 707.6 89.5 L 707.6 84.1 C 707.6 78.7 705.8 77.2 699.6 77.2 L 685 77.2 L 685 105.8 C 685 108.7 686.7 110.3 689.4 110.3 L 700.2 110.3 L 700.2 125 L 647.2 125 Z M 647.2 110.3 M 759.7 105.2 L 759.7 67.1 C 759.7 64.5 758.8 62.1 754.8 62.1 L 748.4 62.1 L 748.4 48.6 L 783.1 48.6 L 783.1 98.5 C 783.1 106.1 784.6 112.1 794.3 112.1 C 802.2 112.1 809.3 105.8 813.3 100.4 L 813.3 66.8 C 813.3 64.2 812.1 62.1 808.7 62.1 L 801.9 62.1 L 801.9 48.6 L 836.7 48.6 L 836.7 106.9 C 836.7 109.4 837.9 111.5 841.3 111.5 L 848.1 111.5 L 848.1 125 L 813.3 125 L 813.3 111.8 L 811.8 111.8 C 805.5 120.9 794.3 126.8 782.2 126.8 C 768 126.8 759.7 118.1 759.7 105.2 Z M 759.7 105.2 M 851.9 111.5 L 858.8 111.5 C 861.7 111.5 863.3 109.9 863.3 107 L 863.3 66.6 C 863.3 64.1 861.7 62.1 858.8 62.1 L 851.9 62.1 L 851.9 48.6 L 886.7 48.6 L 886.7 61.8 L 888.2 61.8 C 894.5 52.7 905.7 46.8 917.8 46.8 C 932 46.8 940.3 55.5 940.3 68.4 L 940.3 107 C 940.3 109.9 941.9 111.5 944.8 111.5 L 951.6 111.5 L 951.6 125 L 905.5 125 L 905.5 111.5 L 912.4 111.5 C 915.3 111.5 916.9 109.9 916.9 107 L 916.9 75.1 C 916.9 67.5 915.4 61.5 905.7 61.5 C 897.8 61.5 890.7 67.8 886.7 73.2 L 886.7 107 C 886.7 109.9 888.3 111.5 891.2 111.5 L 898 111.5 L 898 125 L 851.9 125 Z M 851.9 111.5 M 954.5 87.9 C 954.5 67.8 964.4 46.8 989.1 46.8 C 998.5 46.8 1007.8 52.5 1011.5 57.9 L 1012.9 57.9 L 1012.9 35.2 C 1012.9 32.6 1011.5 30.7 1008.4 30.7 L 1001.5 30.7 L 1001.5 17.2 L 1036.2 17.2 L 1036.2 107 C 1036.2 109.9 1037.7 111.5 1041 111.5 L 1047.6 111.5 L 1047.6 125 L 1012.9 125 L 1012.9 111.2 L 1011.7 111.2 C 1003.9 123.6 993.6 126.8 985.5 126.8 C 964.5 126.8 954.5 111.2 954.5 87.9 Z M 995.5 111.2 C 1002.4 111.2 1008.4 107.6 1012.9 101.2 L 1012.9 69.4 C 1009.6 65.1 1004.8 61.5 997.3 61.5 C 987.9 61.5 979.3 66 979.3 86.4 C 979.3 105.4 986.1 111.2 995.5 111.2 Z M 995.5 111.2"/></svg><a class=btn href="space3d.html">Compare dimensions →</a></nav>
-<h1>Love.fund <span class=hl>design space</span> explorer</h1>
-<p class=sub>Pick what matters most to you and the ranking updates. <b>Click any column header</b> for what it means. <b>Click any row</b> for detail and what a pilot would look like.</p>
+<div class=herogrid><div class=herotext><h1>Love.fund <span class=hl>design space</span> explorer</h1>
+<p>Pick what matters most to you and the ranking updates. <b>Click any column header</b> for what it means. <b>Click any row</b> or dot for detail and what a pilot would look like.</p></div>
+<div id=gbox></div></div>
+<div id=eras></div><div id=gtip></div></header>
+<main>
 <div id=controls>
   <div class=ctl-row>
     <label>What matters most?</label>
@@ -112,6 +138,7 @@ tr.row:hover{background:var(--blush) !important;color:var(--brown) !important}
 </div>
 <h2>Ranked by FIT</h2>
 <div class=tablewrap><table><thead><tr><th class=coldoc data-col='fit'>FIT</th><th>mechanism</th><th>era</th><th class=coldoc data-col='qual'>qual</th><th class=coldoc data-col='synt'>synt</th><th class=coldoc data-col='pmf'>pmf</th><th class=coldoc data-col='dist'>dist</th><th class=coldoc data-col='drill'>DRILL</th></tr></thead><tbody id=tbody></tbody></table></div>
+</main>
 <div id=overlay></div>
 <div id=panel><span class=x id=closeb>×</span><div id=pbody></div></div>
 <script>
@@ -135,7 +162,7 @@ function fitScore(r){let ws=0,fs=0;for(const [k] of SLIDERS){const imp=Math.abs(
   // zeroes a strong mechanism just because one axis is opposite. pref=1 (nothing picked) -> x1.
   const mult = ws>0 ? (0.5 + pref*0.8) : 1.0;
   return +(r.scores.drill*mult).toFixed(1);}
-function render(){const scored=Object.keys(ROWS).map(id=>({id,r:ROWS[id],fit:fitScore(ROWS[id])}));scored.sort((a,b)=>b.fit-a.fit);const max=scored[0].fit,min=scored[scored.length-1].fit;const tb=document.getElementById('tbody');tb.innerHTML='';scored.forEach(o=>{const r=o.r,s=r.scores,h=heat((o.fit-min)/((max-min)||1));const tr=document.createElement('tr');tr.className='row';tr.dataset.id=o.id;tr.style.background=h.bg;tr.style.color=h.ink;tr.innerHTML=`<td class=fit>${o.fit.toFixed(1)}</td><td>${r.name}</td><td>${r.era}</td><td>${s.potential}</td><td>${s.syntropy.toFixed(2)}</td><td>${s.pmf_reach.toFixed(2)}</td><td>${s.distribution.toFixed(2)}</td><td class=d>${s.drill.toFixed(1)}</td>`;tr.onclick=()=>openRow(r,s);tb.appendChild(tr);});}
+function render(){const scored=Object.keys(ROWS).map(id=>({id,r:ROWS[id],fit:fitScore(ROWS[id])}));scored.sort((a,b)=>b.fit-a.fit);const max=scored[0].fit,min=scored[scored.length-1].fit;const tb=document.getElementById('tbody');tb.innerHTML='';scored.forEach(o=>{const r=o.r,s=r.scores,h=heat((o.fit-min)/((max-min)||1));const tr=document.createElement('tr');tr.className='row';tr.dataset.id=o.id;tr.style.background=h.bg;tr.style.color=h.ink;tr.innerHTML=`<td class=fit>${o.fit.toFixed(1)}</td><td>${r.name}</td><td>${r.era}</td><td>${s.potential}</td><td>${s.syntropy.toFixed(2)}</td><td>${s.pmf_reach.toFixed(2)}</td><td>${s.distribution.toFixed(2)}</td><td class=d>${s.drill.toFixed(1)}</td>`;tr.onclick=()=>openRow(r,s);tb.appendChild(tr);});hero.update(scored);}
 function openP(html){pbody.innerHTML=html;panel.classList.add('open');overlay.classList.add('open');}
 function closeP(){panel.classList.remove('open');overlay.classList.remove('open');}
 document.getElementById('closeb').onclick=closeP;overlay.onclick=closeP;
@@ -154,6 +181,67 @@ function openRow(r,s){
   h+=`<div class=scrow><span>DRILL</span><b>${s.drill.toFixed(1)}</b></div>`;
   openP(h);
 }
+
+const hero=(()=>{
+const el=document.getElementById('hero'),land=document.getElementById('land'),cv=document.getElementById('graph'),box=document.getElementById('gbox'),tip=document.getElementById('gtip'),g=cv.getContext('2d');
+const ERA={'Hunter-Gatherer':'#E8663A','Agricultural':'#8FBF3A','Industrial':'#F5D6C2','Information':'#4FA9D0','Onchain':'#C9B52A'};
+document.getElementById('eras').innerHTML=Object.entries(ERA).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')+'<span class=key>Bigger dot = better fit. Lines link similar designs.</span>';
+const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
+const N=Object.keys(ROWS).map((id,i)=>({id,r:ROWS[id],v:Object.values(ROWS[id].coords),x:hash(i,1)-.5,y:hash(i,2)-.5,ph:hash(i,3)*6.28,s:0,to:0}));
+const dist=(a,b)=>Math.sqrt(a.v.reduce((t,q,i)=>t+(q-b.v[i])**2,0));
+// edges: spanning tree keeps it connected, two nearest neighbours add clusters
+const E=new Map(),add=(i,j)=>E.set(Math.min(i,j)+'-'+Math.max(i,j),[i,j,dist(N[i],N[j])]);
+const inn=[0],out=new Set(N.map((_,i)=>i).slice(1));
+while(out.size){let b=[1e9];for(const i of inn)for(const j of out){const d=dist(N[i],N[j]);if(d<b[0])b=[d,i,j]}add(b[1],b[2]);inn.push(b[2]);out.delete(b[2])}
+N.forEach((n,i)=>N.map((m,j)=>[dist(n,m),j]).filter(a=>a[1]!==i).sort((a,b)=>a[0]-b[0]).slice(0,2).forEach(a=>add(i,a[1])));
+const edges=[...E.values()];
+for(let k=0;k<420;k++){const c=.02*(1-k/420)+.001;
+ N.forEach(n=>{n.fx=-n.x*1.6;n.fy=-n.y*1.6});
+ for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],dx=a.x-b.x,dy=a.y-b.y,q=.05/(dx*dx+dy*dy+.002);a.fx+=dx*q;a.fy+=dy*q;b.fx-=dx*q;b.fy-=dy*q}
+ edges.forEach(([i,j,d])=>{const a=N[i],b=N[j],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)+1e-6,f=(l-(.1+d*.12))*5/l;a.fx+=dx*f;a.fy+=dy*f;b.fx-=dx*f;b.fy-=dy*f});
+ N.forEach(n=>{const l=Math.hypot(n.fx,n.fy)+1e-6,m=Math.min(l*c,.06)/l;n.x+=n.fx*m;n.y+=n.fy*m})}
+for(const a of ['x','y']){const v=N.map(n=>n[a]),lo=Math.min(...v),hi=Math.max(...v);N.forEach(n=>n[a]=(n[a]-lo)/(hi-lo))}
+// dithered landscape
+const M=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,h=y-j,u=f*f*(3-2*f),v=h*h*(3-2*h);return(hash(i,j)*(1-u)+hash(i+1,j)*u)*(1-v)+(hash(i,j+1)*(1-u)+hash(i+1,j+1)*u)*v};
+const fbm=(x,y)=>noise(x,y)*.6+noise(x*2.2,y*2.2)*.28+noise(x*4.6,y*4.6)*.12;
+const LAYERS=[[62,67,116,190,90],[34,116,152,150,80],[106,147,24,112,64],[201,72,29,70,60]];
+let W,H,B0;
+function scenery(){const p=3,w=Math.ceil(W/p),h=Math.ceil(H/p);land.width=w;land.height=h;const c=land.getContext('2d'),im=c.createImageData(w,h),d=im.data;
+ const sx=W*(W>800?.6:.5),sy=H-190,sr=W>800?105:70;
+ for(let i=0;i<w;i++){const X=i*p,R=LAYERS.map((L,k)=>H-46-L[3]*.8-(fbm(X/(330-k*45)+k*17,k*5.3)-.5)*L[4]*2.6);
+  for(let j=0;j<h;j++){const Y=j*p,o=(j*w+i)*4,m=(M[(j%4)*4+i%4]+.5)/16;let col=[38,17,3];
+   const sd=Math.hypot(X-sx,Y-sy);let t=sd<sr?.95-(Y-sy+sr)/(2*sr)*.45:Math.max(0,.26-(sd-sr)/420);
+   if(t>m)col=[201,72,29];
+   LAYERS.forEach((L,k)=>{if(Y>R[k]){const e=Y-R[k];const q=.98-e/(120-k*8)+(fbm(X/60+k*9,Y/26)-.5)*.6;col=q>m?L:[38,17,3]}});
+   d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=255}}
+ c.putImageData(im,0,0)}
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let hot=null;
+function size(){const r=el.getBoundingClientRect(),b=box.getBoundingClientRect(),q=devicePixelRatio||1;
+ const nw=Math.round(r.width),nh=Math.round(r.height);B0={x:b.left-r.left+14,y:b.top-r.top+14,w:b.width-28,h:b.height-28};
+ if(nw!==W||nh!==H){W=nw;H=nh;cv.width=W*q;cv.height=H*q;g.setTransform(q,0,0,q,0,0);scenery()}draw(0)}
+function draw(t){if(!W)return;g.clearRect(0,0,W,H);
+ N.forEach(n=>{n.s+=still||!t?n.to-n.s:(n.to-n.s)*.12;n.X=B0.x+n.x*B0.w+(still?0:Math.sin(t/1700+n.ph)*3);n.Y=B0.y+n.y*B0.h+(still?0:Math.cos(t/2100+n.ph*2)*3)});
+ const near=new Set(hot?[hot]:[]);
+ edges.forEach(([i,j])=>{const a=N[i],b=N[j],on=hot&&(a===hot||b===hot);if(on){near.add(a);near.add(b)}
+  g.strokeStyle=on?'#FAF1DB':'rgba(250,241,219,'+(hot?.14:.38)+')';g.lineWidth=on?2:1;g.beginPath();g.moveTo(a.X,a.Y);g.lineTo(b.X,b.Y);g.stroke()});
+ N.forEach(n=>{const r=3+n.s*9;g.globalAlpha=hot&&!near.has(n)?.35:1;g.beginPath();g.arc(n.X,n.Y,r+2.5,0,7);g.fillStyle='#261103';g.fill();
+  g.beginPath();g.arc(n.X,n.Y,r,0,7);g.fillStyle=ERA[n.r.era]||'#FAF1DB';g.fill();if(n===hot){g.strokeStyle='#FAF1DB';g.lineWidth=2;g.stroke()}});g.globalAlpha=1;
+ if(!hot){g.font='500 14px Sebenta, Besley, Georgia, serif';g.textBaseline='middle';const used=N.map(n=>{const R=3+n.to*9;return{x:B0.x+n.x*B0.w-R,y:B0.y+n.y*B0.h-R,w:2*R,h:2*R}});let k=0;
+  for(const n of [...N].sort((a,b)=>b.to-a.to).slice(0,20)){if(k>=5)break;const tw=g.measureText(n.r.name).width+10,R=3+n.to*9+5,ax=B0.x+n.x*B0.w,ay=B0.y+n.y*B0.h,left=ax+R+tw>B0.x+B0.w+14;
+   const q={x:left?ax-R-tw:ax+R,y:ay-10,w:tw,h:20};if(used.some(u=>q.x<u.x+u.w&&q.x+q.w>u.x&&q.y<u.y+u.h&&q.y+q.h>u.y))continue;used.push(q);k++;
+   const X=q.x+n.X-ax,Y=q.y+n.Y-ay;g.fillStyle='rgba(38,17,3,.85)';g.fillRect(X,Y,q.w,q.h);g.fillStyle='#FAF1DB';g.fillText(n.r.name,X+5,Y+11)}}}
+const pick=e=>{const r=el.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top;let b=null,d=22;N.forEach(n=>{const q=Math.hypot(n.X-x,n.Y-y);if(q<d){d=q;b=n}});return b};
+cv.addEventListener('pointermove',e=>{const n=pick(e);if(n!==hot){hot=n;cv.style.cursor=n?'pointer':'';tip.style.display=n?'block':'none';
+  if(n){tip.innerHTML=`${n.r.name} <b>${n.fit.toFixed(1)}</b>`;const w=tip.offsetWidth;tip.style.left=Math.max(8,Math.min(W-w-8,n.X-w/2))+'px';tip.style.top=(n.Y-tip.offsetHeight-18)+'px'}if(still)draw(0)}});
+cv.addEventListener('pointerleave',()=>{hot=null;tip.style.display='none';if(still)draw(0)});
+cv.addEventListener('click',e=>{const n=pick(e);if(n)openRow(n.r,n.r.scores)});
+new ResizeObserver(size).observe(el);document.fonts.ready.then(size);
+if(!still)(function loop(t){if(scrollY<H)draw(t||1);requestAnimationFrame(loop)})();
+return{update(sc){const hi=sc[0].fit,lo=sc[sc.length-1].fit,by=Object.fromEntries(sc.map(o=>[o.id,o.fit]));N.forEach(n=>{n.fit=by[n.id];n.to=Math.pow((n.fit-lo)/((hi-lo)||1),1.2)});if(still)draw(0)}};
+})();
+
 buildSliders(); render();
 document.getElementById('preset').onchange=e=>applyPreset(e.target.value);
 document.getElementById('advToggle').onclick=()=>{const sl=document.getElementById('sliders');sl.classList.toggle('hidden');document.getElementById('advToggle').textContent=sl.classList.contains('hidden')?'advanced ▾':'advanced ▴';};

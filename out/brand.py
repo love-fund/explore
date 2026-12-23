@@ -45,7 +45,7 @@ return {bg:`rgb(${c})`,ink:l<.2?'#fff':'#261103'};}"""
 SITE = "https://explore.love.fund"
 def social(path, title, desc):
     """Canonical, Open Graph and Twitter card tags. The image URL must be absolute."""
-    img, alt = f"{SITE}/out/og.png", "Love.Fund: 50 ways to fund what matters, ranked"
+    img, alt = f"{SITE}/out/og.png", "Love.fund design space explorer: a constellation graph of 50 funding mechanisms over dithered hills"
     return f"""<meta name=description content="{desc}"><link rel=canonical href="{SITE}{path}">
 <meta property="og:type" content="website"><meta property="og:site_name" content="Love.Fund"><meta property="og:url" content="{SITE}{path}">
 <meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
