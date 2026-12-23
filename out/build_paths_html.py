@@ -167,7 +167,7 @@ function openRow(r,s){{
   h+=`<div class=scrow><span>DRILL</span><b>${{s.drill.toFixed(1)}}</b></div>`;
   openP(h);
 }}
-{hero.JS}
+{hero.SHARED_JS}{hero.JS}
 buildSliders(); render();
 document.getElementById('preset').onchange=e=>applyPreset(e.target.value);
 document.getElementById('advToggle').onclick=()=>{{const sl=document.getElementById('sliders');sl.classList.toggle('hidden');document.getElementById('advToggle').textContent=sl.classList.contains('hidden')?'advanced \u25be':'advanced \u25b4';}};

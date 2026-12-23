@@ -3,7 +3,7 @@
 
 Nodes are mechanisms (colour = era, size = current FIT). Edges are a minimum spanning tree
 over genome distance plus each node's two nearest neighbours, so lines mean "similar design".
-The JS expects ROWS and openRow from the page, and exposes hero.update(scored).
+SHARED_JS (also used by the 3D page) must come first. The JS expects ROWS and openRow from the page, and exposes hero.update(scored).
 """
 import brand as B
 
@@ -39,41 +39,46 @@ CSS = """
 @media(max-width:800px){.herogrid{grid-template-columns:1fr;gap:8px}.herotext{padding:20px 0 0}#gbox{height:320px;margin:0 0 90px}#hero nav,.herogrid,#eras{padding-left:16px;padding-right:16px}#eras .key{margin-left:0}}
 """
 
-JS = r"""
-const hero=(()=>{
-const el=document.getElementById('hero'),land=document.getElementById('land'),cv=document.getElementById('graph'),box=document.getElementById('gbox'),tip=document.getElementById('gtip'),g=cv.getContext('2d');
+SHARED_JS = r"""
 const ERA={'Hunter-Gatherer':'#E8663A','Agricultural':'#8FBF3A','Industrial':'#F5D6C2','Information':'#4FA9D0','Onchain':'#C9B52A'};
-document.getElementById('eras').innerHTML=Object.entries(ERA).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')+'<span class=key>Bigger dot = better fit. Lines link similar designs.</span>';
 const hash=(x,y)=>{const s=Math.sin(x*127.1+y*311.7)*43758.5453;return s-Math.floor(s)};
-const N=Object.keys(ROWS).map((id,i)=>({id,r:ROWS[id],v:Object.values(ROWS[id].coords),x:hash(i,1)-.5,y:hash(i,2)-.5,ph:hash(i,3)*6.28,s:0,to:0}));
 const dist=(a,b)=>Math.sqrt(a.v.reduce((t,q,i)=>t+(q-b.v[i])**2,0));
-// edges: spanning tree keeps it connected, two nearest neighbours add clusters
-const E=new Map(),add=(i,j)=>E.set(Math.min(i,j)+'-'+Math.max(i,j),[i,j,dist(N[i],N[j])]);
+// edges over genome vectors .v: a spanning tree keeps it connected, two nearest neighbours add clusters
+function similarEdges(N){const E=new Map(),add=(i,j)=>E.set(Math.min(i,j)+'-'+Math.max(i,j),[i,j,dist(N[i],N[j])]);
 const inn=[0],out=new Set(N.map((_,i)=>i).slice(1));
 while(out.size){let b=[1e9];for(const i of inn)for(const j of out){const d=dist(N[i],N[j]);if(d<b[0])b=[d,i,j]}add(b[1],b[2]);inn.push(b[2]);out.delete(b[2])}
 N.forEach((n,i)=>N.map((m,j)=>[dist(n,m),j]).filter(a=>a[1]!==i).sort((a,b)=>a[0]-b[0]).slice(0,2).forEach(a=>add(i,a[1])));
-const edges=[...E.values()];
+return[...E.values()]}
+// dithered hills under a low sun, drawn at 1/3 scale
+const M=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
+const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,h=y-j,u=f*f*(3-2*f),v=h*h*(3-2*h);return(hash(i,j)*(1-u)+hash(i+1,j)*u)*(1-v)+(hash(i,j+1)*(1-u)+hash(i+1,j+1)*u)*v};
+const fbm=(x,y)=>noise(x,y)*.6+noise(x*2.2,y*2.2)*.28+noise(x*4.6,y*4.6)*.12;
+const LAYERS=[[62,67,116,190,90],[34,116,152,150,80],[106,147,24,112,64],[201,72,29,70,60]];
+function drawLand(land,W,H,sx,sy,sr,k0=1,stars=0){const p=3,w=Math.ceil(W/p),h=Math.ceil(H/p);land.width=w;land.height=h;const c=land.getContext('2d'),im=c.createImageData(w,h),d=im.data;
+ for(let i=0;i<w;i++){const X=i*p,R=LAYERS.map((L,k)=>H-k0*(46+L[3]*.8+(fbm(X/(330-k*45)+k*17,k*5.3)-.5)*L[4]*2.6));
+  for(let j=0;j<h;j++){const Y=j*p,o=(j*w+i)*4,m=(M[(j%4)*4+i%4]+.5)/16;let col=[38,17,3];
+   if(stars&&hash(i+.5,j+.5)<stars)col=hash(j,i)<.3?[250,241,219]:[120,98,80];
+   const sd=Math.hypot(X-sx,Y-sy);let t=sd<sr?.95-(Y-sy+sr)/(2*sr)*.45:Math.max(0,.26-(sd-sr)/420);
+   if(t>m)col=[201,72,29];
+   LAYERS.forEach((L,k)=>{if(Y>R[k]){const e=Y-R[k];const q=.98-e/(120-k*8)+(fbm(X/60+k*9,Y/26)-.5)*.6;col=q>m?L:[38,17,3]}});
+   d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=255}}
+ c.putImageData(im,0,0)}
+"""
+
+JS = r"""
+const hero=(()=>{
+const el=document.getElementById('hero'),land=document.getElementById('land'),cv=document.getElementById('graph'),box=document.getElementById('gbox'),tip=document.getElementById('gtip'),g=cv.getContext('2d');
+document.getElementById('eras').innerHTML=Object.entries(ERA).map(([k,c])=>`<span><i style="background:${c}"></i>${k}</span>`).join('')+'<span class=key>Bigger dot = better fit. Lines link similar designs.</span>';
+const N=Object.keys(ROWS).map((id,i)=>({id,r:ROWS[id],v:Object.values(ROWS[id].coords),x:hash(i,1)-.5,y:hash(i,2)-.5,ph:hash(i,3)*6.28,s:0,to:0}));
+const edges=similarEdges(N);
 for(let k=0;k<420;k++){const c=.02*(1-k/420)+.001;
  N.forEach(n=>{n.fx=-n.x*1.6;n.fy=-n.y*1.6});
  for(let i=0;i<N.length;i++)for(let j=i+1;j<N.length;j++){const a=N[i],b=N[j],dx=a.x-b.x,dy=a.y-b.y,q=.05/(dx*dx+dy*dy+.002);a.fx+=dx*q;a.fy+=dy*q;b.fx-=dx*q;b.fy-=dy*q}
  edges.forEach(([i,j,d])=>{const a=N[i],b=N[j],dx=b.x-a.x,dy=b.y-a.y,l=Math.hypot(dx,dy)+1e-6,f=(l-(.1+d*.12))*5/l;a.fx+=dx*f;a.fy+=dy*f;b.fx-=dx*f;b.fy-=dy*f});
  N.forEach(n=>{const l=Math.hypot(n.fx,n.fy)+1e-6,m=Math.min(l*c,.06)/l;n.x+=n.fx*m;n.y+=n.fy*m})}
 for(const a of ['x','y']){const v=N.map(n=>n[a]),lo=Math.min(...v),hi=Math.max(...v);N.forEach(n=>n[a]=(n[a]-lo)/(hi-lo))}
-// dithered landscape
-const M=[0,8,2,10,12,4,14,6,3,11,1,9,15,7,13,5];
-const noise=(x,y)=>{const i=Math.floor(x),j=Math.floor(y),f=x-i,h=y-j,u=f*f*(3-2*f),v=h*h*(3-2*h);return(hash(i,j)*(1-u)+hash(i+1,j)*u)*(1-v)+(hash(i,j+1)*(1-u)+hash(i+1,j+1)*u)*v};
-const fbm=(x,y)=>noise(x,y)*.6+noise(x*2.2,y*2.2)*.28+noise(x*4.6,y*4.6)*.12;
-const LAYERS=[[62,67,116,190,90],[34,116,152,150,80],[106,147,24,112,64],[201,72,29,70,60]];
 let W,H,B0;
-function scenery(){const p=3,w=Math.ceil(W/p),h=Math.ceil(H/p);land.width=w;land.height=h;const c=land.getContext('2d'),im=c.createImageData(w,h),d=im.data;
- const sx=W*(W>800?.6:.5),sy=H-190,sr=W>800?105:70;
- for(let i=0;i<w;i++){const X=i*p,R=LAYERS.map((L,k)=>H-46-L[3]*.8-(fbm(X/(330-k*45)+k*17,k*5.3)-.5)*L[4]*2.6);
-  for(let j=0;j<h;j++){const Y=j*p,o=(j*w+i)*4,m=(M[(j%4)*4+i%4]+.5)/16;let col=[38,17,3];
-   const sd=Math.hypot(X-sx,Y-sy);let t=sd<sr?.95-(Y-sy+sr)/(2*sr)*.45:Math.max(0,.26-(sd-sr)/420);
-   if(t>m)col=[201,72,29];
-   LAYERS.forEach((L,k)=>{if(Y>R[k]){const e=Y-R[k];const q=.98-e/(120-k*8)+(fbm(X/60+k*9,Y/26)-.5)*.6;col=q>m?L:[38,17,3]}});
-   d[o]=col[0];d[o+1]=col[1];d[o+2]=col[2];d[o+3]=255}}
- c.putImageData(im,0,0)}
+const scenery=()=>drawLand(land,W,H,W*(W>800?.6:.5),H-190,W>800?105:70);
 const still=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let hot=null;
 function size(){const r=el.getBoundingClientRect(),b=box.getBoundingClientRect(),q=devicePixelRatio||1;
