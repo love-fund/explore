@@ -1,9 +1,10 @@
 {
   "cleanUrls": true,
   "rewrites": [
-    { "source": "/", "destination": "/out/paths.html" },
-    { "source": "/paths", "destination": "/out/paths.html" },
-    { "source": "/compare", "destination": "/out/space3d.html" }
+    { "source": "/", "destination": "/out/paths" },
+    { "source": "/paths", "destination": "/out/paths" },
+    { "source": "/compare", "destination": "/out/space3d" },
+    { "source": "/space3d", "destination": "/out/space3d" }
   ],
   "headers": [
     {
