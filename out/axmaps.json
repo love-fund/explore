@@ -1,0 +1,27 @@
+{
+ "era": {"eraKey":true,"vals":{"Hunter-Gatherer":0.0,"Agricultural":0.25,"Industrial":0.5,"Information":0.75,"Onchain":1.0}},
+ "local": {"key":"scale","vals":{"global-network":0.0,"nation":0.25,"city":0.7,"community":0.9,"band":1.0}},
+ "gift": {"key":"medium","vals":{"token":0.0,"money":0.2,"matching-pool":0.35,"attention/reputation":0.6,"labor-time":0.7,"land & use-rights":0.75,"in-kind goods":1.0}},
+ "relational": {"key":"allocator","vals":{"market":0.0,"autonomous agent/swarm":0.1,"fixed algorithm":0.2,"hybrid":0.45,"crowd-vote":0.65,"committee/institution":0.8,"solo steward":1.0}},
+ "agent": {"key":"allocator","vals":{"solo steward":0.0,"committee/institution":0.15,"crowd-vote":0.3,"hybrid":0.6,"fixed algorithm":0.8,"market":0.85,"autonomous agent/swarm":1.0}},
+ "perpetual": {"key":"flow","vals":{"lump-sum":0.0,"redistribution":0.4,"streaming":0.8,"circular-reinvestment":1.0}},
+ "retroactive": {"key":"timing","vals":{"preemptive":0.0,"ongoing":0.5,"retroactive":1.0}},
+ "attestation": {"key":"signal","vals":{"impact-attestation":1.0,"reputation":0.6,"external-condition":0.55,"price":0.3,"vote":0.3,"need":0.2,"kinship/membership":0.1,"seasonal":0.1}},
+ "democratic": {"key":"allocator","vals":{"crowd-vote":1.0,"market":0.85,"hybrid":0.6,"autonomous agent/swarm":0.5,"fixed algorithm":0.5,"committee/institution":0.2,"solo steward":0.0}},
+ "returns": {"key":"signal","vals":{"price":1.0,"external-condition":0.6,"impact-attestation":0.4,"reputation":0.4,"vote":0.3,"need":0.0,"kinship/membership":0.1,"seasonal":0.2}},
+ "permissionless": {"key":"eligibility","vals":{"open-permissionless":1.0,"stake-gated":0.7,"reputation-gated":0.5,"membership-gated":0.25,"need-qualified":0.3}},
+ "complex": {"composite":true, "subs":[
+    {"key":"allocator","vals":{"solo steward":0.0,"committee/institution":0.25,"crowd-vote":0.5,"market":0.6,"fixed algorithm":0.7,"hybrid":0.9,"autonomous agent/swarm":1.0}},
+    {"key":"enforcement","vals":{"kinship+peer":0.0,"ritual+custom":0.15,"law+contract":0.5,"platform-ToS":0.7,"smart-contract code":1.0}},
+    {"key":"signal","vals":{"need":0.0,"kinship/membership":0.05,"seasonal":0.1,"reputation":0.4,"vote":0.45,"price":0.55,"external-condition":0.7,"impact-attestation":1.0}},
+    {"key":"medium","vals":{"in-kind goods":0.0,"labor-time":0.1,"land & use-rights":0.2,"money":0.35,"attention/reputation":0.45,"matching-pool":0.7,"token":1.0}},
+    {"key":"timing","vals":{"preemptive":0.1,"ongoing":0.4,"retroactive":1.0}}
+ ]},
+ "profit": {"composite":true, "subs":[
+    {"key":"signal","vals":{"price":1.0,"external-condition":0.7,"reputation":0.55,"vote":0.45,"impact-attestation":0.5,"seasonal":0.3,"kinship/membership":0.15,"need":0.0}},
+    {"key":"purpose","vals":{"frontier":1.0,"transformation":0.6,"resilience":0.4,"systemic-solidarity":0.0}},
+    {"key":"source","vals":{"protocol emissions":1.0,"external donor":0.7,"treasury":0.6,"matched pool":0.4,"member dues":0.3,"commons surplus":0.0}},
+    {"key":"medium","vals":{"token":1.0,"money":0.6,"matching-pool":0.5,"attention/reputation":0.4,"labor-time":0.25,"land & use-rights":0.3,"in-kind goods":0.0}},
+    {"key":"flow","vals":{"circular-reinvestment":1.0,"streaming":0.6,"lump-sum":0.45,"redistribution":0.0}}
+ ]}
+}

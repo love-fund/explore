@@ -1,0 +1,82 @@
+[
+ {
+  "base": "Stokvels",
+  "grafts": {
+   "signal": "impact-attestation",
+   "allocator": "autonomous agent/swarm"
+  },
+  "scores": {
+   "potential": 72,
+   "syntropy": 0.863,
+   "pmf_reach": 0.887,
+   "distribution": 1.0,
+   "drill": 61.4,
+   "gate_ok": true
+  },
+  "lift": 8.9
+ },
+ {
+  "base": "Gift Circles",
+  "grafts": {
+   "signal": "impact-attestation",
+   "medium": "money"
+  },
+  "scores": {
+   "potential": 64,
+   "syntropy": 0.938,
+   "pmf_reach": 0.887,
+   "distribution": 0.975,
+   "drill": 59.8,
+   "gate_ok": true
+  },
+  "lift": 11.4
+ },
+ {
+  "base": "Community Currencies",
+  "grafts": {
+   "signal": "impact-attestation",
+   "allocator": "autonomous agent/swarm"
+  },
+  "scores": {
+   "potential": 74,
+   "syntropy": 0.912,
+   "pmf_reach": 0.925,
+   "distribution": 0.9,
+   "drill": 59.2,
+   "gate_ok": true
+  },
+  "lift": 9.8
+ },
+ {
+  "base": "Mutual Aid Networks",
+  "grafts": {
+   "signal": "impact-attestation",
+   "medium": "money"
+  },
+  "scores": {
+   "potential": 63,
+   "syntropy": 0.887,
+   "pmf_reach": 0.887,
+   "distribution": 1.0,
+   "drill": 58.2,
+   "gate_ok": true
+  },
+  "lift": 8.8
+ },
+ {
+  "base": "Zakat",
+  "grafts": {
+   "signal": "impact-attestation",
+   "allocator": "autonomous agent/swarm"
+  },
+  "scores": {
+   "potential": 69,
+   "syntropy": 0.887,
+   "pmf_reach": 0.912,
+   "distribution": 0.938,
+   "drill": 57.7,
+   "gate_ok": true
+  },
+  "lift": 7.7
+ }
+]

@@ -1,0 +1,502 @@
+{
+ "Stokvels": {
+  "what": "Allocates money within a community, decided by a crowd vote reading membership. Eligibility is limited to members; funded from member dues, enforced by kinship & peer pressure. Flows on an ongoing basis recirculated.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 52.5.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Susu and Tontines": {
+  "what": "Allocates money within a community, decided by a crowd vote reading membership. Eligibility is limited to members; funded from member dues, enforced by kinship & peer pressure. Flows on an ongoing basis recirculated.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 52.5.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Ubuntu": {
+  "what": "Allocates in-kind goods within a community, decided by a crowd vote reading need. Eligibility is limited to members; funded from shared surplus, enforced by kinship & peer pressure. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); very regenerative (builds up the community it depends on). DRILL 50.8.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates in-kind goods; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "ROSCA": {
+  "what": "Allocates money within a community, decided by a crowd vote reading membership. Eligibility is limited to members; funded from member dues, enforced by law & contracts. Flows on an ongoing basis recirculated.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); easy for a real person to grasp (high PMF-reach). DRILL 50.2.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Zakat": {
+  "what": "Allocates money within a community, decided by a committee reading need. Eligibility is based on need; funded from member dues, enforced by ritual & custom. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); very regenerative (builds up the community it depends on); easy for a real person to grasp (high PMF-reach). DRILL 50.0.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Mutual Aid Networks": {
+  "what": "Allocates in-kind goods within a community, decided by a crowd vote reading need. Eligibility is limited to members; funded from member dues, enforced by kinship & peer pressure. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); very regenerative (builds up the community it depends on). DRILL 49.4.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates in-kind goods; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Community Currencies": {
+  "what": "Allocates money within a community, decided by a fixed algorithm reading price. Eligibility is limited to members; funded from shared surplus, enforced by law & contracts. Flows on an ongoing basis recirculated.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); easy for a real person to grasp (high PMF-reach). DRILL 49.4.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Gift Circles": {
+  "what": "Allocates in-kind goods within a community, decided by a crowd vote reading reputation. Eligibility is limited to members; funded from shared surplus, enforced by kinship & peer pressure. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 48.4.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates in-kind goods; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Kula Ring": {
+  "what": "Allocates in-kind goods within a community, decided by a single steward reading membership. Eligibility is limited to members; funded from shared surplus, enforced by ritual & custom. Flows on an ongoing basis recirculated.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); very regenerative (builds up the community it depends on). DRILL 48.0.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates in-kind goods; success = visible reciprocity, not $ volume.",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Redistribution Feasts": {
+  "what": "Allocates in-kind goods within a community, decided by a single steward reading need. Eligibility is limited to members; funded from shared surplus, enforced by ritual & custom. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); very regenerative (builds up the community it depends on). DRILL 46.9.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates in-kind goods; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Ceremonial Harvest Redistribution": {
+  "what": "Allocates in-kind goods within a community, decided by a single steward reading need. Eligibility is limited to members; funded from shared surplus, enforced by ritual & custom. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); very regenerative (builds up the community it depends on). DRILL 46.9.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates in-kind goods; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Fraternal Societies": {
+  "what": "Allocates money city-wide, decided by a committee reading membership. Eligibility is limited to members; funded from member dues, enforced by law & contracts. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); easy for a real person to grasp (high PMF-reach). DRILL 46.0.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Potlatch": {
+  "what": "Allocates in-kind goods within a community, decided by a single steward reading reputation. Eligibility is limited to members; funded from shared surplus, enforced by ritual & custom. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 45.3.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates in-kind goods; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Rotational Labor": {
+  "what": "Allocates labor-time within a community, decided by a committee reading membership. Eligibility is limited to members; funded from member dues, enforced by ritual & custom. Flows on an ongoing basis recirculated.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 43.9.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates labor-time; success = visible reciprocity, not $ volume.",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Granary Deposits": {
+  "what": "Allocates in-kind goods city-wide, decided by a committee reading need. Eligibility is limited to members; funded from shared surplus, enforced by law & contracts. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); very regenerative (builds up the community it depends on). DRILL 42.2.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates in-kind goods; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Water Irrigation Collectives": {
+  "what": "Allocates land/use-rights within a community, decided by a committee reading need. Eligibility is limited to members; funded from shared surplus, enforced by law & contracts. Flows on an ongoing basis as a stream.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 40.7.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates land/use-rights; success = visible reciprocity, not $ volume.",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Collective Fishing Rights": {
+  "what": "Allocates land/use-rights within a community, decided by a committee reading need. Eligibility is limited to members; funded from shared surplus, enforced by law & contracts. Flows on an ongoing basis as a stream.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 40.7.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates land/use-rights; success = visible reciprocity, not $ volume.",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Guild Systems": {
+  "what": "Allocates labor-time city-wide, decided by a committee reading reputation. Eligibility is limited to members; funded from member dues, enforced by law & contracts. Flows on an ongoing basis recirculated.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 39.9.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates labor-time; success = visible reciprocity, not $ volume.",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Pasture Commons": {
+  "what": "Allocates land/use-rights within a community, decided by a committee reading membership. Eligibility is limited to members; funded from shared surplus, enforced by ritual & custom. Flows on an ongoing basis as a stream.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 39.5.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates land/use-rights; success = visible reciprocity, not $ volume.",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Gifts of Subsistence": {
+  "what": "Allocates in-kind goods in a small band, decided by a single steward reading need. Eligibility is based on need; funded from shared surplus, enforced by kinship & peer pressure. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach); very regenerative (builds up the community it depends on). DRILL 37.7.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates in-kind goods; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Seasonal Resource Sharing": {
+  "what": "Allocates in-kind goods in a small band, decided by a crowd vote reading the seasons. Eligibility is limited to members; funded from shared surplus, enforced by kinship & peer pressure. Flows on an ongoing basis redistributed.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 37.1.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates in-kind goods; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Crop Rotation Agreements": {
+  "what": "Allocates land/use-rights within a community, decided by a committee reading external triggers. Eligibility is limited to members; funded from shared surplus, enforced by law & contracts. Flows up front as a stream.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 36.3.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates land/use-rights; success = visible reciprocity, not $ volume.",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Terracing": {
+  "what": "Allocates labor-time within a community, decided by a committee reading need. Eligibility is limited to members; funded from shared surplus, enforced by ritual & custom. Flows up front as lump sums.",
+  "why": "Scores this way because it's very high distribution (rides warm/membership networks, no cold outreach). DRILL 35.8.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Circulates labor-time; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Assurance Contracts": {
+  "what": "Allocates money within a community, decided by a fixed algorithm reading votes. Eligibility is open to anyone; funded from member dues, enforced by law & contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's easy for a real person to grasp (high PMF-reach). DRILL 26.9.",
+  "pilot": [
+   "Reaches real people entirely through existing membership/community \u2014 no cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Participatory Budgeting": {
+  "what": "Allocates money city-wide, decided by a crowd vote reading votes. Eligibility is open to anyone; funded from a treasury, enforced by law & contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's easy for a real person to grasp (high PMF-reach). DRILL 25.5.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Lotteries": {
+  "what": "Allocates money nationally, decided by a fixed algorithm reading external triggers. Eligibility is open to anyone; funded from member dues, enforced by law & contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's middle of the pack on every axis. DRILL 20.3.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Universal Basic Income": {
+  "what": "Allocates money nationally, decided by a committee reading need. Eligibility is open to anyone; funded from a treasury, enforced by law & contracts. Flows on an ongoing basis as a stream.",
+  "why": "Scores this way because it's middle of the pack on every axis. DRILL 20.2.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Online Knowledge Sharing": {
+  "what": "Allocates attention/reputation globally, decided by a crowd vote reading reputation. Eligibility is open to anyone; funded from shared surplus, enforced by platform rules. Flows on an ongoing basis recirculated.",
+  "why": "Scores this way because it's middle of the pack on every axis. DRILL 17.6.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Circulates attention/reputation; success = visible reciprocity, not $ volume.",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Ranked Choice Voting": {
+  "what": "Allocates money nationally, decided by a crowd vote reading votes. Eligibility is open to anyone; funded from a treasury, enforced by law & contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's middle of the pack on every axis. DRILL 16.1.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Social Impact Bonds": {
+  "what": "Allocates money nationally, decided by a human+algorithm hybrid reading impact attestations. Eligibility is gated by reputation; funded from outside donors, enforced by law & contracts. Flows retroactively as lump sums.",
+  "why": "Scores this way because it's middle of the pack on every axis. DRILL 15.5.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Micro-lending Platforms": {
+  "what": "Allocates money nationally, decided by a committee reading reputation. Eligibility is gated by reputation; funded from outside donors, enforced by law & contracts. Flows up front as a stream.",
+  "why": "Scores this way because it's middle of the pack on every axis. DRILL 14.2.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Bounties & Hackathons": {
+  "what": "Allocates money globally, decided by a committee reading impact attestations. Eligibility is open to anyone; funded from a treasury, enforced by platform rules. Flows retroactively as lump sums.",
+  "why": "Scores this way because it's middle of the pack on every axis. DRILL 13.8.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Direct Grants": {
+  "what": "Allocates money nationally, decided by a committee reading votes. Eligibility is open to anyone; funded from a treasury, enforced by law & contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's middle of the pack on every axis. DRILL 13.4.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Request for Proposal": {
+  "what": "Allocates money nationally, decided by a committee reading votes. Eligibility is open to anyone; funded from a treasury, enforced by law & contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's middle of the pack on every axis. DRILL 13.4.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Crowdfunding for Social Causes": {
+  "what": "Allocates money globally, decided by a crowd vote reading votes. Eligibility is open to anyone; funded from outside donors, enforced by platform rules. Flows up front as lump sums.",
+  "why": "Scores this way because it's middle of the pack on every axis. DRILL 12.1.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Venture Capital": {
+  "what": "Allocates money nationally, decided by a single steward reading price. Eligibility is gated by reputation; funded from outside donors, enforced by law & contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's extractive-leaning (low syntropy). DRILL 9.6.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Decentralized Cloud Storage": {
+  "what": "Allocates a token globally, decided by a market reading price. Eligibility is open to anyone; funded from outside donors, enforced by platform rules. Flows on an ongoing basis as a stream.",
+  "why": "Scores this way because it's extractive-leaning (low syntropy); high design quality. DRILL 9.1.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Quadratic Funding": {
+  "what": "Allocates matched funds globally, decided by a crowd vote reading votes. Eligibility is open to anyone; funded from a matched pool, enforced by smart contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's low distribution (hard to reach users without cold outreach). DRILL 8.8.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Angel Investment": {
+  "what": "Allocates money globally, decided by a single steward reading price. Eligibility is gated by reputation; funded from outside donors, enforced by law & contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's extractive-leaning (low syntropy). DRILL 8.5.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Retro Funding": {
+  "what": "Allocates a token globally, decided by a human+algorithm hybrid reading impact attestations. Eligibility is open to anyone; funded from a treasury, enforced by smart contracts. Flows retroactively as lump sums.",
+  "why": "Scores this way because it's low distribution (hard to reach users without cold outreach); high design quality. DRILL 7.7.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Impact Attestations": {
+  "what": "Allocates a token globally, decided by a human+algorithm hybrid reading impact attestations. Eligibility is open to anyone; funded from a treasury, enforced by smart contracts. Flows retroactively as lump sums.",
+  "why": "Scores this way because it's low distribution (hard to reach users without cold outreach); high design quality. DRILL 7.7.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Crowdsourcing": {
+  "what": "Allocates attention/reputation globally, decided by a crowd vote reading reputation. Eligibility is open to anyone; funded from outside donors, enforced by platform rules. Flows up front as lump sums.",
+  "why": "Scores this way because it's extractive-leaning (low syntropy). DRILL 7.4.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Circulates attention/reputation; success = visible reciprocity, not $ volume.",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Impact Metrics (OP R4)": {
+  "what": "Allocates a token globally, decided by a human+algorithm hybrid reading impact attestations. Eligibility is gated by reputation; funded from a treasury, enforced by smart contracts. Flows retroactively as lump sums.",
+  "why": "Scores this way because it's abstract / hard to feel (low PMF-reach); high design quality. DRILL 7.3.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Smart Contract Escrows": {
+  "what": "Allocates a token globally, decided by a fixed algorithm reading external triggers. Eligibility is open to anyone; funded from a treasury, enforced by smart contracts. Flows retroactively as lump sums.",
+  "why": "Scores this way because it's low distribution (hard to reach users without cold outreach); extractive-leaning (low syntropy). DRILL 6.3.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Futarchy": {
+  "what": "Allocates a token globally, decided by a market reading price. Eligibility is open to anyone; funded from a treasury, enforced by smart contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's low distribution (hard to reach users without cold outreach); extractive-leaning (low syntropy). DRILL 5.3.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Sequencer Fees + EIP-6969": {
+  "what": "Allocates a token globally, decided by a fixed algorithm reading external triggers. Eligibility is open to anyone; funded from protocol emissions, enforced by smart contracts. Flows on an ongoing basis as a stream.",
+  "why": "Scores this way because it's low distribution (hard to reach users without cold outreach); high design quality. DRILL 5.2.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Bonding Curves": {
+  "what": "Allocates a token globally, decided by a fixed algorithm reading price. Eligibility is open to anyone; funded from protocol emissions, enforced by smart contracts. Flows on an ongoing basis recirculated.",
+  "why": "Scores this way because it's low distribution (hard to reach users without cold outreach); extractive-leaning (low syntropy); high design quality. DRILL 5.2.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Cookie Jar": {
+  "what": "Allocates a token globally, decided by a fixed algorithm reading reputation. Eligibility is gated by stake; funded from a treasury, enforced by smart contracts. Flows on an ongoing basis as a stream.",
+  "why": "Scores this way because it's low distribution (hard to reach users without cold outreach); abstract / hard to feel (low PMF-reach). DRILL 4.3.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "Recurs/recirculates \u2014 win is velocity>1 or repeat participation (retention).",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "Token-based Incentives (ICO)": {
+  "what": "Allocates a token globally, decided by a market reading price. Eligibility is open to anyone; funded from protocol emissions, enforced by smart contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's low distribution (hard to reach users without cold outreach); extractive-leaning (low syntropy). DRILL 3.6.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ },
+ "DAOs": {
+  "what": "Allocates a token globally, decided by a crowd vote reading votes. Eligibility is gated by stake; funded from a treasury, enforced by smart contracts. Flows up front as lump sums.",
+  "why": "Scores this way because it's low distribution (hard to reach users without cold outreach); abstract / hard to feel (low PMF-reach). DRILL 3.5.",
+  "pilot": [
+   "Would need a warm-surface wrapper (membership/brand) to acquire users without cold outreach.",
+   "Moves real value; \u22651 Boulder recipient receives AND uses funds (off-platform validation).",
+   "One-shot \u2014 win is clean execution + enough signal to decide on a round 2.",
+   "Sybil filter holds: value comes from verified-unique humans, not farmed headcount."
+  ]
+ }
+}

@@ -1,0 +1,802 @@
+[
+ {
+  "name": "Zakat",
+  "era": "Hunter-Gatherer",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "member dues",
+   "eligibility": "need-qualified",
+   "scale": "community",
+   "enforcement": "ritual+custom",
+   "medium": "money",
+   "allocator": "committee/institution",
+   "signal": "need",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Stokvels",
+  "era": "Hunter-Gatherer",
+  "g": {
+   "purpose": "resilience",
+   "source": "member dues",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "kinship+peer",
+   "medium": "money",
+   "allocator": "crowd-vote",
+   "signal": "kinship/membership",
+   "timing": "ongoing",
+   "flow": "circular-reinvestment"
+  }
+ },
+ {
+  "name": "Ubuntu",
+  "era": "Hunter-Gatherer",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "kinship+peer",
+   "medium": "in-kind goods",
+   "allocator": "crowd-vote",
+   "signal": "need",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Kula Ring",
+  "era": "Hunter-Gatherer",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "ritual+custom",
+   "medium": "in-kind goods",
+   "allocator": "solo steward",
+   "signal": "kinship/membership",
+   "timing": "ongoing",
+   "flow": "circular-reinvestment"
+  }
+ },
+ {
+  "name": "Seasonal Resource Sharing",
+  "era": "Hunter-Gatherer",
+  "g": {
+   "purpose": "resilience",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "band",
+   "enforcement": "kinship+peer",
+   "medium": "in-kind goods",
+   "allocator": "crowd-vote",
+   "signal": "seasonal",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Gift Circles",
+  "era": "Hunter-Gatherer",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "kinship+peer",
+   "medium": "in-kind goods",
+   "allocator": "crowd-vote",
+   "signal": "reputation",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Redistribution Feasts",
+  "era": "Hunter-Gatherer",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "ritual+custom",
+   "medium": "in-kind goods",
+   "allocator": "solo steward",
+   "signal": "need",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Potlatch",
+  "era": "Hunter-Gatherer",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "ritual+custom",
+   "medium": "in-kind goods",
+   "allocator": "solo steward",
+   "signal": "reputation",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Gifts of Subsistence",
+  "era": "Hunter-Gatherer",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "commons surplus",
+   "eligibility": "need-qualified",
+   "scale": "band",
+   "enforcement": "kinship+peer",
+   "medium": "in-kind goods",
+   "allocator": "solo steward",
+   "signal": "need",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Mutual Aid Networks",
+  "era": "Hunter-Gatherer",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "member dues",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "kinship+peer",
+   "medium": "in-kind goods",
+   "allocator": "crowd-vote",
+   "signal": "need",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Terracing",
+  "era": "Agricultural",
+  "g": {
+   "purpose": "resilience",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "ritual+custom",
+   "medium": "labor-time",
+   "allocator": "committee/institution",
+   "signal": "need",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Water Irrigation Collectives",
+  "era": "Agricultural",
+  "g": {
+   "purpose": "resilience",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "law+contract",
+   "medium": "land & use-rights",
+   "allocator": "committee/institution",
+   "signal": "need",
+   "timing": "ongoing",
+   "flow": "streaming"
+  }
+ },
+ {
+  "name": "Crop Rotation Agreements",
+  "era": "Agricultural",
+  "g": {
+   "purpose": "resilience",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "law+contract",
+   "medium": "land & use-rights",
+   "allocator": "committee/institution",
+   "signal": "external-condition",
+   "timing": "preemptive",
+   "flow": "streaming"
+  }
+ },
+ {
+  "name": "Granary Deposits",
+  "era": "Agricultural",
+  "g": {
+   "purpose": "resilience",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "city",
+   "enforcement": "law+contract",
+   "medium": "in-kind goods",
+   "allocator": "committee/institution",
+   "signal": "need",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Ceremonial Harvest Redistribution",
+  "era": "Agricultural",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "ritual+custom",
+   "medium": "in-kind goods",
+   "allocator": "solo steward",
+   "signal": "need",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Collective Fishing Rights",
+  "era": "Agricultural",
+  "g": {
+   "purpose": "resilience",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "law+contract",
+   "medium": "land & use-rights",
+   "allocator": "committee/institution",
+   "signal": "need",
+   "timing": "ongoing",
+   "flow": "streaming"
+  }
+ },
+ {
+  "name": "Pasture Commons",
+  "era": "Agricultural",
+  "g": {
+   "purpose": "resilience",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "ritual+custom",
+   "medium": "land & use-rights",
+   "allocator": "committee/institution",
+   "signal": "kinship/membership",
+   "timing": "ongoing",
+   "flow": "streaming"
+  }
+ },
+ {
+  "name": "Rotational Labor",
+  "era": "Agricultural",
+  "g": {
+   "purpose": "resilience",
+   "source": "member dues",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "ritual+custom",
+   "medium": "labor-time",
+   "allocator": "committee/institution",
+   "signal": "kinship/membership",
+   "timing": "ongoing",
+   "flow": "circular-reinvestment"
+  }
+ },
+ {
+  "name": "Susu and Tontines",
+  "era": "Agricultural",
+  "g": {
+   "purpose": "resilience",
+   "source": "member dues",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "kinship+peer",
+   "medium": "money",
+   "allocator": "crowd-vote",
+   "signal": "kinship/membership",
+   "timing": "ongoing",
+   "flow": "circular-reinvestment"
+  }
+ },
+ {
+  "name": "ROSCA",
+  "era": "Agricultural",
+  "g": {
+   "purpose": "resilience",
+   "source": "member dues",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "crowd-vote",
+   "signal": "kinship/membership",
+   "timing": "ongoing",
+   "flow": "circular-reinvestment"
+  }
+ },
+ {
+  "name": "Guild Systems",
+  "era": "Industrial",
+  "g": {
+   "purpose": "resilience",
+   "source": "member dues",
+   "eligibility": "membership-gated",
+   "scale": "city",
+   "enforcement": "law+contract",
+   "medium": "labor-time",
+   "allocator": "committee/institution",
+   "signal": "reputation",
+   "timing": "ongoing",
+   "flow": "circular-reinvestment"
+  }
+ },
+ {
+  "name": "Lotteries",
+  "era": "Industrial",
+  "g": {
+   "purpose": "resilience",
+   "source": "member dues",
+   "eligibility": "open-permissionless",
+   "scale": "nation",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "fixed algorithm",
+   "signal": "external-condition",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Micro-lending Platforms",
+  "era": "Industrial",
+  "g": {
+   "purpose": "transformation",
+   "source": "external donor",
+   "eligibility": "reputation-gated",
+   "scale": "nation",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "committee/institution",
+   "signal": "reputation",
+   "timing": "preemptive",
+   "flow": "streaming"
+  }
+ },
+ {
+  "name": "Community Currencies",
+  "era": "Industrial",
+  "g": {
+   "purpose": "resilience",
+   "source": "commons surplus",
+   "eligibility": "membership-gated",
+   "scale": "community",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "fixed algorithm",
+   "signal": "price",
+   "timing": "ongoing",
+   "flow": "circular-reinvestment"
+  }
+ },
+ {
+  "name": "Universal Basic Income",
+  "era": "Industrial",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "treasury",
+   "eligibility": "open-permissionless",
+   "scale": "nation",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "committee/institution",
+   "signal": "need",
+   "timing": "ongoing",
+   "flow": "streaming"
+  }
+ },
+ {
+  "name": "Assurance Contracts",
+  "era": "Industrial",
+  "g": {
+   "purpose": "transformation",
+   "source": "member dues",
+   "eligibility": "open-permissionless",
+   "scale": "community",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "fixed algorithm",
+   "signal": "vote",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Direct Grants",
+  "era": "Industrial",
+  "g": {
+   "purpose": "transformation",
+   "source": "treasury",
+   "eligibility": "open-permissionless",
+   "scale": "nation",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "committee/institution",
+   "signal": "vote",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Venture Capital",
+  "era": "Industrial",
+  "g": {
+   "purpose": "frontier",
+   "source": "external donor",
+   "eligibility": "reputation-gated",
+   "scale": "nation",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "solo steward",
+   "signal": "price",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Request for Proposal",
+  "era": "Industrial",
+  "g": {
+   "purpose": "transformation",
+   "source": "treasury",
+   "eligibility": "open-permissionless",
+   "scale": "nation",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "committee/institution",
+   "signal": "vote",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Participatory Budgeting",
+  "era": "Industrial",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "treasury",
+   "eligibility": "open-permissionless",
+   "scale": "city",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "crowd-vote",
+   "signal": "vote",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Fraternal Societies",
+  "era": "Industrial",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "member dues",
+   "eligibility": "membership-gated",
+   "scale": "city",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "committee/institution",
+   "signal": "kinship/membership",
+   "timing": "ongoing",
+   "flow": "redistribution"
+  }
+ },
+ {
+  "name": "Ranked Choice Voting",
+  "era": "Information",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "treasury",
+   "eligibility": "open-permissionless",
+   "scale": "nation",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "crowd-vote",
+   "signal": "vote",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Decentralized Cloud Storage",
+  "era": "Information",
+  "g": {
+   "purpose": "transformation",
+   "source": "external donor",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "platform-ToS",
+   "medium": "token",
+   "allocator": "market",
+   "signal": "price",
+   "timing": "ongoing",
+   "flow": "streaming"
+  }
+ },
+ {
+  "name": "Social Impact Bonds",
+  "era": "Information",
+  "g": {
+   "purpose": "transformation",
+   "source": "external donor",
+   "eligibility": "reputation-gated",
+   "scale": "nation",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "hybrid",
+   "signal": "impact-attestation",
+   "timing": "retroactive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Crowdsourcing",
+  "era": "Information",
+  "g": {
+   "purpose": "frontier",
+   "source": "external donor",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "platform-ToS",
+   "medium": "attention/reputation",
+   "allocator": "crowd-vote",
+   "signal": "reputation",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Crowdfunding for Social Causes",
+  "era": "Information",
+  "g": {
+   "purpose": "systemic-solidarity",
+   "source": "external donor",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "platform-ToS",
+   "medium": "money",
+   "allocator": "crowd-vote",
+   "signal": "vote",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Angel Investment",
+  "era": "Information",
+  "g": {
+   "purpose": "frontier",
+   "source": "external donor",
+   "eligibility": "reputation-gated",
+   "scale": "global-network",
+   "enforcement": "law+contract",
+   "medium": "money",
+   "allocator": "solo steward",
+   "signal": "price",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Bounties & Hackathons",
+  "era": "Information",
+  "g": {
+   "purpose": "transformation",
+   "source": "treasury",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "platform-ToS",
+   "medium": "money",
+   "allocator": "committee/institution",
+   "signal": "impact-attestation",
+   "timing": "retroactive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Smart Contract Escrows",
+  "era": "Information",
+  "g": {
+   "purpose": "transformation",
+   "source": "treasury",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "token",
+   "allocator": "fixed algorithm",
+   "signal": "external-condition",
+   "timing": "retroactive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Online Knowledge Sharing",
+  "era": "Information",
+  "g": {
+   "purpose": "transformation",
+   "source": "commons surplus",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "platform-ToS",
+   "medium": "attention/reputation",
+   "allocator": "crowd-vote",
+   "signal": "reputation",
+   "timing": "ongoing",
+   "flow": "circular-reinvestment"
+  }
+ },
+ {
+  "name": "Token-based Incentives (ICO)",
+  "era": "Onchain",
+  "g": {
+   "purpose": "frontier",
+   "source": "protocol emissions",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "token",
+   "allocator": "market",
+   "signal": "price",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Sequencer Fees + EIP-6969",
+  "era": "Onchain",
+  "g": {
+   "purpose": "transformation",
+   "source": "protocol emissions",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "token",
+   "allocator": "fixed algorithm",
+   "signal": "external-condition",
+   "timing": "ongoing",
+   "flow": "streaming"
+  }
+ },
+ {
+  "name": "Quadratic Funding",
+  "era": "Onchain",
+  "g": {
+   "purpose": "transformation",
+   "source": "matched pool",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "matching-pool",
+   "allocator": "crowd-vote",
+   "signal": "vote",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "DAOs",
+  "era": "Onchain",
+  "g": {
+   "purpose": "transformation",
+   "source": "treasury",
+   "eligibility": "stake-gated",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "token",
+   "allocator": "crowd-vote",
+   "signal": "vote",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Bonding Curves",
+  "era": "Onchain",
+  "g": {
+   "purpose": "frontier",
+   "source": "protocol emissions",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "token",
+   "allocator": "fixed algorithm",
+   "signal": "price",
+   "timing": "ongoing",
+   "flow": "circular-reinvestment"
+  }
+ },
+ {
+  "name": "Retro Funding",
+  "era": "Onchain",
+  "g": {
+   "purpose": "transformation",
+   "source": "treasury",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "token",
+   "allocator": "hybrid",
+   "signal": "impact-attestation",
+   "timing": "retroactive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Impact Attestations",
+  "era": "Onchain",
+  "g": {
+   "purpose": "transformation",
+   "source": "treasury",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "token",
+   "allocator": "hybrid",
+   "signal": "impact-attestation",
+   "timing": "retroactive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Impact Metrics (OP R4)",
+  "era": "Onchain",
+  "g": {
+   "purpose": "transformation",
+   "source": "treasury",
+   "eligibility": "reputation-gated",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "token",
+   "allocator": "hybrid",
+   "signal": "impact-attestation",
+   "timing": "retroactive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Futarchy",
+  "era": "Onchain",
+  "g": {
+   "purpose": "frontier",
+   "source": "treasury",
+   "eligibility": "open-permissionless",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "token",
+   "allocator": "market",
+   "signal": "price",
+   "timing": "preemptive",
+   "flow": "lump-sum"
+  }
+ },
+ {
+  "name": "Cookie Jar",
+  "era": "Onchain",
+  "g": {
+   "purpose": "transformation",
+   "source": "treasury",
+   "eligibility": "stake-gated",
+   "scale": "global-network",
+   "enforcement": "smart-contract code",
+   "medium": "token",
+   "allocator": "fixed algorithm",
+   "signal": "reputation",
+   "timing": "ongoing",
+   "flow": "streaming"
+  }
+ }
+]
