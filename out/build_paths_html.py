@@ -2,6 +2,7 @@
 import json, os, sys
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 import assembly_space as A
+import brand as B
 
 HERE=os.path.dirname(os.path.abspath(__file__))
 paths=json.load(open(os.path.join(os.path.dirname(HERE),"data","top5_paths.json")))
@@ -80,51 +81,64 @@ def th(key,label): return f"<th class=coldoc data-col='{key}'>{label}</th>"
 
 html=f"""<!doctype html><html><head><meta charset=utf-8><title>Design space \u2014 top 5 paths</title>
 <meta name=viewport content="width=device-width, initial-scale=1">
-<style>
-body{{margin:0;background:#0b0e13;color:#e7ecf2;font:15px/1.6 -apple-system,Segoe UI,Roboto,sans-serif;padding:24px;max-width:1000px;margin:0 auto}}
-h1{{font-size:25px;margin:0 0 4px;letter-spacing:-.02em}}
-h2{{font-size:17px;margin:28px 0 10px;color:#2fc493}}
-.sub{{color:#8b97a6;margin:0 0 10px}}
-.note{{color:#8b97a6;font-size:13px;border-left:3px solid #1baf7a;padding:8px 12px;background:#0f141b;margin:10px 0 18px}}
-table{{border-collapse:collapse;width:100%;font-size:13px;margin-top:6px}}
-th{{text-align:left;color:#8b97a6;border-bottom:1px solid #1b212b;padding:6px 8px;font-size:11px;text-transform:uppercase;letter-spacing:.04em}}
-th.coldoc{{cursor:pointer;border-bottom:1px dotted #3a4654}}
-th.coldoc:hover{{color:#2fc493}}
-td{{padding:5px 8px;border-bottom:1px solid #141922}}
-td.d{{font-weight:800;color:#2fc493}}
+{B.HEAD}
+<style>{B.CSS}
+body{{font-size:18px;line-height:1.4;letter-spacing:-.01em;padding:0 24px 80px;max-width:1148px;margin:0 auto}}
+nav{{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}}
+h1{{font-size:clamp(38px,6.4vw,72px);line-height:1.05;letter-spacing:-.03em;font-weight:500;text-align:center;max-width:900px;margin:56px auto 28px;text-wrap:balance;isolation:isolate}}
+.hl{{position:relative;white-space:nowrap}}
+.hl::before{{content:"";position:absolute;z-index:-1;inset:.18em -.1em .08em;background:var(--blush);clip-path:polygon(1% 6%,99% 0,100% 88%,96% 100%,2% 95%,0 40%)}}
+h2{{font-size:32px;line-height:1.3;letter-spacing:-.03em;font-weight:500;margin:56px 0 16px}}
+b{{font-weight:600}}
+.sub{{max-width:720px;margin:0 auto 48px;text-align:center}}
+.note{{background:var(--green);border:3px double var(--brown);padding:20px 24px;margin:0 0 32px}}
+.tablewrap{{overflow-x:auto;border:1px solid var(--brown);border-top:4px double var(--brown);border-bottom:4px double var(--brown)}}
+table{{border-collapse:collapse;width:100%;font-size:16px}}
+th{{font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:0;text-transform:uppercase;text-align:left;border-bottom:1px solid var(--brown);padding:12px}}
+th.coldoc{{cursor:pointer;text-decoration:underline dotted;text-underline-offset:4px}}
+th.coldoc:hover{{color:var(--orange)}}
+th+th,td+td{{border-left:1px solid var(--brown)}}
+td{{padding:9px 12px;border-bottom:1px solid var(--brown);font-variant-numeric:tabular-nums}}
+tbody tr:last-child td{{border-bottom:0}}
+td.d{{font-weight:600}}
+td.fit{{font-size:19px;font-weight:700;color:var(--orange)}}
 tr.row{{cursor:pointer}}
-tr.row:hover{{background:#161c24 !important}}
-tr.pathrow{{outline:1px solid rgba(47,196,147,.4)}}
-tr.pathrow em{{color:#2fc493;font-style:normal;font-weight:600;font-size:12px}}
-#panel{{position:fixed;right:0;top:0;height:100%;width:min(420px,92vw);background:#0f141b;border-left:1px solid #1b212b;box-shadow:-10px 0 40px rgba(0,0,0,.5);padding:22px 22px 40px;overflow-y:auto;transform:translateX(100%);transition:transform .22s ease;z-index:50}}
-#panel.open{{transform:none}}
-#panel .x{{position:absolute;right:16px;top:12px;cursor:pointer;color:#8b97a6;font-size:24px}}
-#panel h3{{margin:0 10px 4px 0;font-size:20px}}
-#panel .drill{{color:#2fc493;font-weight:800}}
-#panel .base{{color:#8b97a6;font-size:12.5px;margin:4px 0 12px}}
-#panel .sec{{font-size:11px;text-transform:uppercase;letter-spacing:.05em;color:#2fc493;margin:16px 0 4px}}
-#panel p{{margin:0 0 6px;font-size:14px}}
-#panel ul{{margin:4px 0 6px;padding-left:18px}}
-#panel li{{margin-bottom:7px;font-size:13.5px;color:#d4dce5}}
-#panel .scrow{{display:flex;justify-content:space-between;font-size:13px;color:#b9c3cf;border-bottom:1px solid #141922;padding:3px 0}}
-#panel .scrow b{{color:#2fc493}}
-#overlay{{position:fixed;inset:0;background:rgba(0,0,0,.4);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}}
+tr.row:hover{{background:var(--green) !important}}
+tr.pathrow td:nth-child(2){{font-weight:600}}
+.star{{color:var(--orange)}}
+tr.pathrow em{{display:inline-block;font:400 19px/1.1 var(--hand);color:var(--ballpoint);margin-left:6px;transform:rotate(-2deg)}}
+#panel{{position:fixed;right:0;top:0;height:100%;width:min(480px,94vw);background:var(--beige);border-left:4px double var(--brown);padding:32px 28px 48px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .22s ease,visibility .22s;z-index:50}}
+#panel.open{{transform:none;visibility:visible}}
+#panel .x{{position:absolute;right:20px;top:14px;cursor:pointer;font-size:30px;line-height:1}}
+#panel .x:hover{{color:var(--orange)}}
+#panel h3{{margin:0 32px 4px 0;font-size:32px;line-height:1.2;letter-spacing:-.03em;font-weight:500}}
+#panel .drill{{color:var(--orange)}}
+#panel .base{{font-size:16px;margin:4px 0 12px}}
+#panel .pathname{{font-size:20px;font-weight:600;background:var(--blush);padding:8px 12px}}
+#panel .sec{{font-family:var(--display);font-weight:900;font-size:13px;text-transform:uppercase;margin:28px 0 8px}}
+#panel p{{margin:0 0 8px;font-size:17px}}
+#panel ul{{margin:4px 0 8px;padding-left:20px}}
+#panel li{{margin-bottom:8px;font-size:16px}}
+#panel li::marker{{color:var(--orange)}}
+#panel .scrow{{display:flex;justify-content:space-between;font-size:16px;border-bottom:2px dotted var(--brown);padding:7px 0 3px}}
+#overlay{{position:fixed;inset:0;background:rgba(38,17,3,.55);opacity:0;pointer-events:none;transition:opacity .2s;z-index:40}}
 #overlay.open{{opacity:1;pointer-events:auto}}
-#controls{{margin:6px 0 10px}}
-.ctl-row{{display:flex;align-items:center;gap:10px;background:#0f141b;border:1px solid #1b212b;border-radius:12px;padding:12px 16px;flex-wrap:wrap}}
-.ctl-row label{{color:#8b97a6;font-size:13px}}
-#preset,#mode{{background:#11161d;color:#e7ecf2;border:1px solid #1b212b;border-radius:8px;padding:7px 10px;font-size:14px;cursor:pointer}}
-#advToggle{{color:#8b97a6;font-size:12px;text-decoration:none;margin-left:auto}}
-#advToggle:hover{{color:#2fc493}}
+.ctl-row{{display:flex;align-items:center;gap:14px;border:1px solid var(--brown);padding:14px 18px;flex-wrap:wrap}}
+.ctl-row label{{font-weight:500}}
+#preset{{padding:8px 10px;font-size:16px;max-width:100%}}
+#advToggle{{font-size:16px;margin-left:auto;text-underline-offset:4px}}
+#advToggle:hover{{color:var(--orange)}}
 .hidden{{display:none !important}}
-.sld-wrap{{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px 20px;background:#0f141b;border:1px solid #1b212b;border-top:none;border-radius:0 0 12px 12px;padding:16px 18px;margin:-2px 0 10px;align-items:end}}
-.sld-lab{{display:flex;justify-content:space-between;font-size:11px;color:#8b97a6;margin-bottom:4px}}
-.sld input{{width:100%;accent-color:#2fc493}}
-#resetS{{background:#11161d;color:#8b97a6;border:1px solid #1b212b;border-radius:8px;padding:6px 12px;cursor:pointer;font-size:12px;height:32px;align-self:center}}
-#resetS:hover{{color:#2fc493}}
+.sld-wrap{{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:18px 28px;border:1px solid var(--brown);border-top:0;padding:20px 18px;align-items:end}}
+.sld-lab{{display:flex;justify-content:space-between;gap:8px;font-size:14px;margin-bottom:4px}}
+.sld input{{width:100%;accent-color:var(--orange)}}
+#resetS{{border:3px double var(--brown);padding:6px 16px;font-size:16px;justify-self:start}}
+#resetS:hover{{background:var(--blush)}}
+@media(max-width:600px){{body{{padding:0 16px 56px}}h1{{margin-top:28px}}.lockup{{height:22px}}.btn{{font-size:14px;padding:7px 10px}}}}
+@media(prefers-reduced-motion:reduce){{#panel,#overlay{{transition:none}}}}
 </style></head><body>
-<div style="margin-bottom:12px"><a href="space3d.html" style="color:#2fc493;font-size:13px;text-decoration:none">\u25c9 compare dimensions \u2192</a></div>
-<h1>Design space \u2014 50 mechanisms + top 5 paths</h1>
+<nav>{B.LOCKUP}<a class=btn href="space3d.html">Compare dimensions \u2192</a></nav>
+<h1>Design space \u2014 50 mechanisms + <span class=hl>top 5 paths</span></h1>
 <p class=sub>840 novel 2-axis hybrids scored. Pattern is stable: <b>warm membership base + impact-attestation + agent/hybrid allocator</b>. <b>Click any column header</b> for what it means. <b>Click any row</b> for detail; \u2605 rows (top-5 paths) include what a successful pilot looks like.</p>
 <div class=note><b>Common recipe across all 5 paths:</b> take a historically-trusted warm mechanism, add <b>impact-attestation</b> as signal, let an <b>autonomous agent</b> allocate. That's the Techne/love.fund tripod \u2014 trusted social surface, crypto/agent rails underneath.</div>
 <div id=controls>
@@ -164,7 +178,7 @@ tr.pathrow em{{color:#2fc493;font-style:normal;font-weight:600;font-size:12px}}
   <div id=sliders class=hidden></div>
 </div>
 <h2>Ranked by FIT</h2>
-<table><thead><tr>{th('fit','FIT')}<th>mechanism</th><th>era</th>{th('qual','qual')}{th('synt','synt')}{th('pmf','pmf')}{th('dist','dist')}{th('drill','DRILL')}</tr></thead><tbody id=tbody></tbody></table>
+<div class=tablewrap><table><thead><tr>{th('fit','FIT')}<th>mechanism</th><th>era</th>{th('qual','qual')}{th('synt','synt')}{th('pmf','pmf')}{th('dist','dist')}{th('drill','DRILL')}</tr></thead><tbody id=tbody></tbody></table></div>
 <div id=overlay></div>
 <div id=panel><span class=x id=closeb>\u00d7</span><div id=pbody></div></div>
 <script>
@@ -183,7 +197,7 @@ function fitScore(r){{let ws=0,fs=0;for(const [k] of SLIDERS){{const imp=Math.ab
   // zeroes a strong mechanism just because one axis is opposite. pref=1 (nothing picked) -> x1.
   const mult = ws>0 ? (0.5 + pref*0.8) : 1.0;
   return +(r.scores.drill*mult).toFixed(1);}}
-function render(){{const scored=Object.keys(ROWS).map(id=>({{id,r:ROWS[id],fit:fitScore(ROWS[id])}}));scored.sort((a,b)=>b.fit-a.fit);const max=scored[0].fit||1;const tb=document.getElementById('tbody');tb.innerHTML='';scored.forEach(o=>{{const r=o.r,s=r.scores,t=o.fit/max;const tr=document.createElement('tr');tr.className='row'+(r.path?' pathrow':'');tr.dataset.id=o.id;tr.style.background=`rgba(27,175,122,${{(0.08+t*0.5).toFixed(2)}})`;const nm=r.path?`\u2605 ${{r.name}} <em>\u2192 ${{r.path.name}} (#${{r.path.rank}})</em>`:r.name;tr.innerHTML=`<td class=d style="color:#8fe3bd">${{o.fit.toFixed(1)}}</td><td>${{nm}}</td><td>${{r.era}}</td><td>${{s.potential}}</td><td>${{s.syntropy.toFixed(2)}}</td><td>${{s.pmf_reach.toFixed(2)}}</td><td>${{s.distribution.toFixed(2)}}</td><td class=d>${{s.drill.toFixed(1)}}</td>`;tr.onclick=()=>openRow(r,s);tb.appendChild(tr);}});}}
+function render(){{const scored=Object.keys(ROWS).map(id=>({{id,r:ROWS[id],fit:fitScore(ROWS[id])}}));scored.sort((a,b)=>b.fit-a.fit);const max=scored[0].fit||1;const tb=document.getElementById('tbody');tb.innerHTML='';scored.forEach(o=>{{const r=o.r,s=r.scores,t=o.fit/max;const tr=document.createElement('tr');tr.className='row'+(r.path?' pathrow':'');tr.dataset.id=o.id;tr.style.background=`rgba(245,214,194,${{(t*0.9).toFixed(2)}})`;const nm=r.path?`<span class=star>\u2605</span> ${{r.name}} <em>\u2192 ${{r.path.name}} (#${{r.path.rank}})</em>`:r.name;tr.innerHTML=`<td class=fit>${{o.fit.toFixed(1)}}</td><td>${{nm}}</td><td>${{r.era}}</td><td>${{s.potential}}</td><td>${{s.syntropy.toFixed(2)}}</td><td>${{s.pmf_reach.toFixed(2)}}</td><td>${{s.distribution.toFixed(2)}}</td><td class=d>${{s.drill.toFixed(1)}}</td>`;tr.onclick=()=>openRow(r,s);tb.appendChild(tr);}});}}
 function openP(html){{pbody.innerHTML=html;panel.classList.add('open');overlay.classList.add('open');}}
 function closeP(){{panel.classList.remove('open');overlay.classList.remove('open');}}
 document.getElementById('closeb').onclick=closeP;overlay.onclick=closeP;
@@ -191,7 +205,7 @@ document.querySelectorAll('th.coldoc').forEach(th=>th.onclick=()=>{{const d=COLD
 function openRow(r,s){{
   let h=`<h3>${{r.name}} <span class=drill>${{s.drill.toFixed(1)}}</span></h3><div class=base>${{r.era}}</div>`;
   if(r.path){{const p=r.path;const g=Object.entries(p.grafts).map(([k,v])=>`${{k}}\u2192<b>${{v}}</b>`).join(', ');
-    h+=`<div class=base style="color:#2fc493">\u2605 PATH #${{p.rank}}: ${{p.name}}</div>`;
+    h+=`<div class="base pathname">\u2605 PATH #${{p.rank}}: ${{p.name}}</div>`;
     h+=`<div class=sec>what it is</div><p>${{p.what}}</p>`;
     h+=`<div class=base>grafts onto base: ${{g}}</div>`;
     h+=`<div class=sec>why it ranks</div><p>${{p.why}}</p>`;
