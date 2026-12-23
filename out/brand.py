@@ -34,3 +34,21 @@ select,button{font-family:var(--serif);color:var(--brown);background:var(--beige
 .btn{display:inline-block;font-size:16px;line-height:1.4;padding:8px 16px;text-decoration:none;white-space:nowrap;background:var(--orange);color:#fff;border:1px solid var(--brown);box-shadow:3px 3px 0 var(--brown)}
 .btn:hover{background:var(--brown)}
 """
+
+# Heat ramp for scores, t in 0..1: Beige -> Blush -> Stamp Orange -> red.
+# The red end is deliberately hotter than the guide's palette so the top ranks stand out.
+HEAT_JS = """const HEAT=[[0,250,241,219],[.25,245,214,194],[.7,201,72,29],[1,184,20,12]];
+function heat(t){t=Math.pow(Math.max(0,Math.min(1,t)),1.35);let i=1;while(i<HEAT.length-1&&t>HEAT[i][0])i++;
+const a=HEAT[i-1],b=HEAT[i],f=(t-a[0])/(b[0]-a[0]),c=[1,2,3].map(k=>Math.round(a[k]+(b[k]-a[k])*f));
+const L=c.map(v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)}),l=.2126*L[0]+.7152*L[1]+.0722*L[2];
+return {bg:`rgb(${c})`,ink:l<.2?'#fff':'#261103'};}"""
+
+SITE = "https://explore.love.fund"
+def social(path, title, desc):
+    """Canonical, Open Graph and Twitter card tags. The image URL must be absolute."""
+    img, alt = f"{SITE}/out/og.png", "Love.Fund: 50 ways to fund what matters, ranked from red hot to cold"
+    return f"""<meta name=description content="{desc}"><link rel=canonical href="{SITE}{path}">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Love.Fund"><meta property="og:url" content="{SITE}{path}">
+<meta property="og:title" content="{title}"><meta property="og:description" content="{desc}">
+<meta property="og:image" content="{img}"><meta property="og:image:type" content="image/png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image"><meta name="twitter:title" content="{title}"><meta name="twitter:description" content="{desc}"><meta name="twitter:image" content="{img}"><meta name="twitter:image:alt" content="{alt}">"""

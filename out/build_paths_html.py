@@ -5,46 +5,7 @@ import assembly_space as A
 import brand as B
 
 HERE=os.path.dirname(os.path.abspath(__file__))
-paths=json.load(open(os.path.join(os.path.dirname(HERE),"data","top5_paths.json")))
 ms=A.ranked()
-
-NARR={
- "Stokvels":("Agentic Stokvel",
-   "A rotating savings circle where payout order / match is set by an autonomous agent reading impact-attestations instead of a human treasurer. Trust comes from the existing circle; the agent removes coordination overhead and bias.",
-   "Highest drill in the space. Warmest base (membership savings circle) + the most modern allocator. The agent IS the differentiator vs European solidarity hipsters.",
-   ["One RegenHub savings pod (8-15 members) runs a full cycle agent-managed, zero treasurer disputes.",
-    "Members earn attestations from event participation; agent uses them to order payouts \u2014 and members accept the ordering as fair.",
-    "\u2265$5k circulates through one cycle; \u226570% of members opt into a second cycle (retention).",
-    "A member can explain in one sentence why they trust the agent. If they can't, it failed."]),
- "Gift Circles":("Money Gift Circle",
-   "A gift circle that circulates real money (not just in-kind) with impact-attestation as the give/receive signal. Keeps relational gift logic but makes it liquid and legible.",
-   "Highest SYNTROPY of the five (0.94) \u2014 most regenerative. Simplest to explain to a normie (gift + money). Lowest crypto surface, so love.fund brand can front it cleanly.",
-   ["A single gift round at an EthBoulder/RegenHub event moves real money between \u226520 people.",
-    "No one games it into a payout farm \u2014 recipient spread stays wide (not one whale).",
-    "A skeptic-normie participates and describes it as 'generous,' not 'crypto.'",
-    "\u22651 recipient publicly says the money mattered \u2014 the story the brand needs."]),
- "Community Currencies":("Agent-Issued Local Credit",
-   "A local circulating currency whose issuance is agent-run against impact-attestations \u2014 credit flows to those creating verified local value.",
-   "Highest design QUALITY (74). The 'library-card' love.fund brand fits a local currency perfectly. Closest thing to a flywheel (credit recirculates = GMV compounds).",
-   ["Credit is accepted at \u22653 Boulder vendors/events and actually gets spent, not hoarded.",
-    "Velocity > 1: the average credit changes hands more than once in the pilot window (the flywheel signal).",
-    "Agent issues credit against attestations with no obvious inflation / gaming blowup.",
-    "GMV measured as total credit-denominated value transacted grows week over week."]),
- "Mutual Aid Networks":("Attested Mutual Aid Fund",
-   "A mutual-aid network that moves money (not just goods) with attestation-based need/contribution signals.",
-   "Perfect distribution (1.0) \u2014 rides existing mutual-aid membership, zero cold outreach. Benjamin's solidarity-squad thesis made concrete. Most directly 'solidarity economics mainstream.'",
-   ["Reaches \u226530 real people entirely through existing mutual-aid membership \u2014 no cold outreach.",
-    "\u22651 Boulder cause/org receives AND uses funds (off-platform validation = the thing pilots must prove).",
-    "Sybil filter holds: contributions are from verified-unique humans, not farmed headcount.",
-    "Organizers want to run round 2 without being asked."]),
- "Zakat":("Agentic Tithe",
-   "An obligatory-giving pool (zakat-shaped) where an agent allocates to verified need via attestations.",
-   "Strong syntropy + a culturally legible 'obligatory giving' frame that drives retention. Agent removes the committee bottleneck that historically kills these.",
-   ["\u226510 RegenHub members commit to a recurring tithe and the agent allocates it without a committee meeting.",
-    "Allocations to attested local causes are seen as fair by both givers and recipients.",
-    "Retention is the win: the tithe recurs \u2265twice (the hardest run-time metric).",
-    "Total tithed grows as members invite others \u2014 the obligatory frame spreads."]),
-}
 
 COLDOC={
  "qual":("QUALITY (0\u2013100)","Original design-quality score from owocki's 2026-07 capital-allocation genome. Cheap now \u2014 agents build anything \u2014 so it's weighted low in DRILL."),
@@ -64,24 +25,19 @@ def axcoord(ax,g,era=None):
     return m["vals"].get(g[m["key"]],0.5)
 SLIDERS=[("era","Old","New"),("local","Global","Local"),("gift","Commodified","Gift / non-monetary"),("relational","Algorithmic","Relational trust"),("agent","Human-run","Agent-run"),("perpetual","One-shot","Perpetual flow"),("retroactive","Proactive","Retroactive"),("attestation","No attestations","Impact-attestation"),("democratic","Technocratic","Democratic"),("returns","No return","Return-seeking"),("permissionless","Gated","Permissionless"),("profit","Non-profit","For-profit"),("complex","Simple","Complex")]
 
-path_by_base={h["base"]:(i,h) for i,h in enumerate(paths,1)}
-
 rowdata={}
 for i,m in enumerate(ms,1):
     s=m["scores"]; rid=f"r{i}"
-    entry={"name":m['name'],"era":m['era'],"scores":s,"genome":m['g'],"path":None,"desc":DESC.get(m['name'])}
+    entry={"name":m['name'],"era":m['era'],"scores":s,"genome":m['g'],"desc":DESC.get(m['name'])}
     entry["coords"]={ax:axcoord(ax,m['g'],m['era']) for ax in AXMAPS}
-    if m['name'] in path_by_base:
-        pr,ph=path_by_base[m['name']]
-        pname,pwhat,pwhy,pilot=NARR[m['name']]
-        entry["path"]={"rank":pr,"name":pname,"what":pwhat,"why":pwhy,"grafts":ph['grafts'],"pilot":pilot}
     rowdata[rid]=entry
 
 def th(key,label): return f"<th class=coldoc data-col='{key}'>{label}</th>"
 
-html=f"""<!doctype html><html><head><meta charset=utf-8><title>Design space \u2014 top 5 paths</title>
+html=f"""<!doctype html><html><head><meta charset=utf-8><title>50 funding mechanisms, ranked</title>
 <meta name=viewport content="width=device-width, initial-scale=1">
 {B.HEAD}
+{B.social("/","50 ways to fund what matters","From savings circles to onchain funding: 50 mechanisms scored and ranked. Pick what matters to you and watch the ranking change.")}
 <style>{B.CSS}
 body{{font-size:18px;line-height:1.4;letter-spacing:-.01em;padding:0 24px 80px;max-width:1148px;margin:0 auto}}
 nav{{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}}
@@ -91,7 +47,6 @@ h1{{font-size:clamp(38px,6.4vw,72px);line-height:1.05;letter-spacing:-.03em;font
 h2{{font-size:32px;line-height:1.3;letter-spacing:-.03em;font-weight:500;margin:56px 0 16px}}
 b{{font-weight:600}}
 .sub{{max-width:720px;margin:0 auto 48px;text-align:center}}
-.note{{background:var(--green);border:3px double var(--brown);padding:20px 24px;margin:0 0 32px}}
 .tablewrap{{overflow-x:auto;border:1px solid var(--brown);border-top:4px double var(--brown);border-bottom:4px double var(--brown)}}
 table{{border-collapse:collapse;width:100%;font-size:16px}}
 th{{font-family:var(--display);font-weight:900;font-size:12px;letter-spacing:0;text-transform:uppercase;text-align:left;border-bottom:1px solid var(--brown);padding:12px}}
@@ -101,12 +56,9 @@ th+th,td+td{{border-left:1px solid var(--brown)}}
 td{{padding:9px 12px;border-bottom:1px solid var(--brown);font-variant-numeric:tabular-nums}}
 tbody tr:last-child td{{border-bottom:0}}
 td.d{{font-weight:600}}
-td.fit{{font-size:19px;font-weight:700;color:var(--orange)}}
+td.fit{{font-size:19px;font-weight:700}}
 tr.row{{cursor:pointer}}
-tr.row:hover{{background:var(--green) !important}}
-tr.pathrow td:nth-child(2){{font-weight:600}}
-.star{{color:var(--orange)}}
-tr.pathrow em{{display:inline-block;font:400 19px/1.1 var(--hand);color:var(--ballpoint);margin-left:6px;transform:rotate(-2deg)}}
+tr.row:hover{{background:var(--green) !important;color:var(--brown) !important}}
 #panel{{position:fixed;right:0;top:0;height:100%;width:min(480px,94vw);background:var(--beige);border-left:4px double var(--brown);padding:32px 28px 48px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .22s ease,visibility .22s;z-index:50}}
 #panel.open{{transform:none;visibility:visible}}
 #panel .x{{position:absolute;right:20px;top:14px;cursor:pointer;font-size:30px;line-height:1}}
@@ -114,7 +66,6 @@ tr.pathrow em{{display:inline-block;font:400 19px/1.1 var(--hand);color:var(--ba
 #panel h3{{margin:0 32px 4px 0;font-size:32px;line-height:1.2;letter-spacing:-.03em;font-weight:500}}
 #panel .drill{{color:var(--orange)}}
 #panel .base{{font-size:16px;margin:4px 0 12px}}
-#panel .pathname{{font-size:20px;font-weight:600;background:var(--blush);padding:8px 12px}}
 #panel .sec{{font-family:var(--display);font-weight:900;font-size:13px;text-transform:uppercase;margin:28px 0 8px}}
 #panel p{{margin:0 0 8px;font-size:17px}}
 #panel ul{{margin:4px 0 8px;padding-left:20px}}
@@ -138,9 +89,8 @@ tr.pathrow em{{display:inline-block;font:400 19px/1.1 var(--hand);color:var(--ba
 @media(prefers-reduced-motion:reduce){{#panel,#overlay{{transition:none}}}}
 </style></head><body>
 <nav>{B.LOCKUP}<a class=btn href="space3d.html">Compare dimensions \u2192</a></nav>
-<h1>Design space \u2014 50 mechanisms + <span class=hl>top 5 paths</span></h1>
-<p class=sub>840 novel 2-axis hybrids scored. Pattern is stable: <b>warm membership base + impact-attestation + agent/hybrid allocator</b>. <b>Click any column header</b> for what it means. <b>Click any row</b> for detail; \u2605 rows (top-5 paths) include what a successful pilot looks like.</p>
-<div class=note><b>Common recipe across all 5 paths:</b> take a historically-trusted warm mechanism, add <b>impact-attestation</b> as signal, let an <b>autonomous agent</b> allocate. That's the Techne/love.fund tripod \u2014 trusted social surface, crypto/agent rails underneath.</div>
+<h1>Design space \u2014 50 mechanisms, <span class=hl>ranked</span></h1>
+<p class=sub>Pick what matters most to you and the ranking updates. <b>Click any column header</b> for what it means. <b>Click any row</b> for detail and what a pilot would look like.</p>
 <div id=controls>
   <div class=ctl-row>
     <label>What matters most?</label>
@@ -186,6 +136,7 @@ const ROWS={json.dumps(rowdata)};
 const COLDOC={json.dumps(COLDOC)};
 const SLIDERS={json.dumps([list(x) for x in SLIDERS])};
 COLDOC['fit']=['FIT (0\u2013100)','One blended score: base DRILL (quality \u00d7 syntropy \u00d7 pmf \u00d7 distribution) multiplied by how well the mechanism matches the sliders / preset you picked. A mechanism rises only if it is both a strong mechanism AND matches what you care about.'];
+{B.HEAT_JS}
 const S={{}}; SLIDERS.forEach(([k])=>S[k]=0.5);
 const PRESETS={{default:{{}}}};
 SLIDERS.forEach(([k])=>{{PRESETS[k+'_hi']={{[k]:1}};PRESETS[k+'_lo']={{[k]:0}};}});
@@ -197,20 +148,14 @@ function fitScore(r){{let ws=0,fs=0;for(const [k] of SLIDERS){{const imp=Math.ab
   // zeroes a strong mechanism just because one axis is opposite. pref=1 (nothing picked) -> x1.
   const mult = ws>0 ? (0.5 + pref*0.8) : 1.0;
   return +(r.scores.drill*mult).toFixed(1);}}
-function render(){{const scored=Object.keys(ROWS).map(id=>({{id,r:ROWS[id],fit:fitScore(ROWS[id])}}));scored.sort((a,b)=>b.fit-a.fit);const max=scored[0].fit||1;const tb=document.getElementById('tbody');tb.innerHTML='';scored.forEach(o=>{{const r=o.r,s=r.scores,t=o.fit/max;const tr=document.createElement('tr');tr.className='row'+(r.path?' pathrow':'');tr.dataset.id=o.id;tr.style.background=`rgba(245,214,194,${{(t*0.9).toFixed(2)}})`;const nm=r.path?`<span class=star>\u2605</span> ${{r.name}} <em>\u2192 ${{r.path.name}} (#${{r.path.rank}})</em>`:r.name;tr.innerHTML=`<td class=fit>${{o.fit.toFixed(1)}}</td><td>${{nm}}</td><td>${{r.era}}</td><td>${{s.potential}}</td><td>${{s.syntropy.toFixed(2)}}</td><td>${{s.pmf_reach.toFixed(2)}}</td><td>${{s.distribution.toFixed(2)}}</td><td class=d>${{s.drill.toFixed(1)}}</td>`;tr.onclick=()=>openRow(r,s);tb.appendChild(tr);}});}}
+function render(){{const scored=Object.keys(ROWS).map(id=>({{id,r:ROWS[id],fit:fitScore(ROWS[id])}}));scored.sort((a,b)=>b.fit-a.fit);const max=scored[0].fit,min=scored[scored.length-1].fit;const tb=document.getElementById('tbody');tb.innerHTML='';scored.forEach(o=>{{const r=o.r,s=r.scores,h=heat((o.fit-min)/((max-min)||1));const tr=document.createElement('tr');tr.className='row';tr.dataset.id=o.id;tr.style.background=h.bg;tr.style.color=h.ink;tr.innerHTML=`<td class=fit>${{o.fit.toFixed(1)}}</td><td>${{r.name}}</td><td>${{r.era}}</td><td>${{s.potential}}</td><td>${{s.syntropy.toFixed(2)}}</td><td>${{s.pmf_reach.toFixed(2)}}</td><td>${{s.distribution.toFixed(2)}}</td><td class=d>${{s.drill.toFixed(1)}}</td>`;tr.onclick=()=>openRow(r,s);tb.appendChild(tr);}});}}
 function openP(html){{pbody.innerHTML=html;panel.classList.add('open');overlay.classList.add('open');}}
 function closeP(){{panel.classList.remove('open');overlay.classList.remove('open');}}
 document.getElementById('closeb').onclick=closeP;overlay.onclick=closeP;
 document.querySelectorAll('th.coldoc').forEach(th=>th.onclick=()=>{{const d=COLDOC[th.dataset.col];openP(`<h3>${{d[0]}}</h3><p style="margin-top:10px">${{d[1]}}</p>`);}});
 function openRow(r,s){{
   let h=`<h3>${{r.name}} <span class=drill>${{s.drill.toFixed(1)}}</span></h3><div class=base>${{r.era}}</div>`;
-  if(r.path){{const p=r.path;const g=Object.entries(p.grafts).map(([k,v])=>`${{k}}\u2192<b>${{v}}</b>`).join(', ');
-    h+=`<div class="base pathname">\u2605 PATH #${{p.rank}}: ${{p.name}}</div>`;
-    h+=`<div class=sec>what it is</div><p>${{p.what}}</p>`;
-    h+=`<div class=base>grafts onto base: ${{g}}</div>`;
-    h+=`<div class=sec>why it ranks</div><p>${{p.why}}</p>`;
-    h+=`<div class=sec>what a successful pilot looks like</div><ul>`+p.pilot.map(x=>`<li>${{x}}</li>`).join('')+`</ul>`;}}
-  else if(r.desc){{
+  if(r.desc){{
     h+=`<div class=sec>what it is</div><p>${{r.desc.what}}</p>`;
     h+=`<div class=sec>why it scores this way</div><p>${{r.desc.why}}</p>`;
     h+=`<div class=sec>what a pilot would look like</div><ul>`+r.desc.pilot.map(x=>`<li>${{x}}</li>`).join('')+`</ul>`;}}

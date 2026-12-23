@@ -22,18 +22,18 @@ def axcoord(ax,g,era=None):
     return m["vals"].get(g[m["key"]],0.5)
 def coords(g,era=None):
     return {ax:axcoord(ax,g,era) for ax in AXMAPS}
-TOP5={"Stokvels","Gift Circles","Community Currencies","Mutual Aid Networks","Zakat"}
 maxd=max(m["scores"]["drill"] for m in ms)
 pts=[]
 for m in ms:
     c=coords(m["g"],m["era"]); c["drill"]=round(m["scores"]["drill"]/maxd,3)
     pts.append({"name":m["name"],"era":m["era"],"drill":m["scores"]["drill"],
-                "top":m["name"] in TOP5,"c":c,
+                "c":c,
                 "genome":m["g"],"scores":m["scores"]})
 
 html=f"""<!doctype html><html><head><meta charset=utf-8><title>Compare dimensions</title>
 <meta name=viewport content="width=device-width, initial-scale=1">
 {B.HEAD}
+{B.social("/compare","Compare 50 ways to fund what matters","Plot 50 funding mechanisms in up to five dimensions: local or global, gift or commodified, human or agent-run, and more.")}
 <style>{B.CSS}
 body{{font-size:15px;line-height:1.4;overflow:hidden}}
 #ui{{position:fixed;top:0;left:0;right:0;z-index:10;display:flex;gap:10px 16px;align-items:center;flex-wrap:wrap;padding:12px 18px;background:var(--beige);border-bottom:4px double var(--brown)}}
@@ -41,7 +41,6 @@ body{{font-size:15px;line-height:1.4;overflow:hidden}}
 #ui .grp label{{font-family:var(--display);font-weight:900;font-size:11px;text-transform:uppercase}}
 #ui .grp label::before{{content:"";display:inline-block;width:10px;height:10px;margin-right:5px;background:var(--k)}}
 select{{padding:5px 7px;font-size:14px;max-width:230px}}
-input[type=checkbox]{{accent-color:var(--orange)}}
 .ax-x{{--k:var(--orange)}} .ax-y{{--k:var(--moss)}} .ax-z{{--k:var(--ballpoint)}}
 .ax-c{{--k:var(--brass)}} .ax-s{{--k:var(--carbon)}}
 a.nav{{font-size:15px;text-underline-offset:4px}} a.nav:hover{{color:var(--orange)}}
@@ -61,11 +60,10 @@ canvas{{display:block}}
  <div class="grp ax-z"><label>Z</label><select id=selz></select></div>
  <div class="grp ax-c"><label>Color (4th)</label><select id=selc></select></div>
  <div class="grp ax-s"><label>Size (5th)</label><select id=sels></select></div>
- <label><input type=checkbox id=onlytop> only top-5</label>
 </div>
 <div id=tip></div>
 <div id=hint>drag = orbit \u00b7 scroll = zoom \u00b7 right-drag = pan \u00b7 hover a point for detail</div>
-<div id=legend><span id=dimtag>pick a dimension to begin</span><br>assign X→Y→Z builds line→plane→cube; +color=4D, +size=5D. Brown cage = top-5.</div>
+<div id=legend><span id=dimtag>pick a dimension to begin</span><br>assign X→Y→Z builds line→plane→cube; +color=4D, +size=5D.</div>
 <script type="importmap">{{"imports":{{"three":"https://unpkg.com/three@0.160.0/build/three.module.js","three/addons/":"https://unpkg.com/three@0.160.0/examples/jsm/"}}}}</script>
 <script type="module">
 import * as THREE from 'three';
@@ -79,7 +77,6 @@ const SEL={{x:'',y:'',z:'',c:'',s:''}};
   AXES.forEach(([k,lo,hi])=>el.innerHTML+=`<option value=${{k}}>${{lo}} \u2192 ${{hi}}</option>`);
   el.value='';el.onchange=()=>{{SEL[d]=el.value;rebuild();}};}});
 function dimCount(){{return ['x','y','z','c','s'].filter(d=>SEL[d]).length;}}
-document.getElementById('onlytop').onchange=rebuild;
 
 const scene=new THREE.Scene();scene.background=new THREE.Color(0xfaf1db);
 const cam=new THREE.PerspectiveCamera(55,innerWidth/innerHeight,0.1,100);
@@ -121,9 +118,7 @@ function rebuild(){{
   const nd=dimCount();
   document.getElementById('dimtag').textContent = nd===0 ? 'pick a dimension to begin' : (nd+'D \u2014 '+['x','y','z','c','s'].filter(d=>SEL[d]).map(d=>({{x:'X',y:'Y',z:'Z',c:'color',s:'size'}}[d]+'='+(AXES.find(a=>a[0]===SEL[d])[1]+'\u2194'+AXES.find(a=>a[0]===SEL[d])[2]))).join(', '));
   if(nd===0){{ctr.target.set(0.5,0,0.5);return;}} // empty
-  const onlytop=document.getElementById('onlytop').checked;
   PTS.forEach(p=>{{
-    if(onlytop && !p.top) return;
     // unassigned position dims collapse to center-line so lower-D reads cleanly
     const cx=SEL.x?p.c[SEL.x]:0.5, cy=SEL.y?p.c[SEL.y]:0, cz=SEL.z?p.c[SEL.z]:0.5;
     const sizeV=SEL.s?p.c[SEL.s]:0.5, r=0.018+sizeV*0.055;
@@ -131,7 +126,6 @@ function rebuild(){{
     const col=SEL.c?ramp(p.c[SEL.c]):new THREE.Color(0xc9481d);
     const mat=new THREE.MeshStandardMaterial({{color:col,emissive:col.clone().multiplyScalar(0.25),roughness:.5}});
     const mesh=new THREE.Mesh(geo,mat);mesh.position.set(cx,cy,cz);mesh.userData.p=p;scene.add(mesh);
-    if(p.top){{const ring=new THREE.Mesh(new THREE.SphereGeometry(r*1.35,16,16),new THREE.MeshBasicMaterial({{color:0x261103,wireframe:true,transparent:true,opacity:.5}}));mesh.add(ring);}}
     dots.push({{mesh,p}});
   }});
 }}
@@ -144,7 +138,7 @@ const ray=new THREE.Raycaster();const mouse=new THREE.Vector2();const tip=docume
 addEventListener('pointermove',e=>{{mouse.x=(e.clientX/innerWidth)*2-1;mouse.y=-(e.clientY/innerHeight)*2+1;
   ray.setFromCamera(mouse,cam);const hits=ray.intersectObjects(dots.map(d=>d.mesh));
   if(hits.length){{const p=hits[0].object.userData.p;tip.style.display='block';tip.style.left=(e.clientX+14)+'px';tip.style.top=(e.clientY+14)+'px';
-    tip.innerHTML=`<b>${{p.top?'\u2605 ':''}}${{p.name}}</b> <span class=d>${{p.drill.toFixed(1)}}</span><br><span>${{p.era}}</span><br>`+
+    tip.innerHTML=`<b>${{p.name}}</b> <span class=d>${{p.drill.toFixed(1)}}</span><br><span>${{p.era}}</span><br>`+
       ['x','y','z','c','s'].filter(d=>SEL[d]).map(d=>{{const a=AXES.find(z=>z[0]===SEL[d]);return `${{a[1]}}↔${{a[2]}}: ${{p.c[SEL[d]]<0.5?a[1]:a[2]}}`;}}).join('<br>');
   }}else tip.style.display='none';}});
 addEventListener('resize',()=>{{cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix();rnd.setSize(innerWidth,innerHeight);}});
