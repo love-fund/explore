@@ -27,7 +27,7 @@ canvas{position:absolute;display:block}
 #strip i{flex:1;border-left:1px solid var(--brown)} #strip i:first-child{border:0}
 </style><body>
 <div id=left>"""+B.LOCKUP+"""<h1>50 ways to<br>fund what<br><span class=hl>matters.</span></h1></div>
-<div class=hand>ranked, from red hot to cold</div>
+<div class=hand>ranked by what you care about</div>
 <canvas id=a></canvas><canvas id=b></canvas><canvas id=c></canvas>
 <svg id=pen width=550 height=540 fill=none stroke="#E2F0DB" stroke-width=9 stroke-linecap=round><path d="M-6 300C90 190 210 180 214 262S70 372 96 268 300 130 372 214 268 372 262 270 420 120 560 176"/></svg>
 <div id=strip></div>

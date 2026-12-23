@@ -34,10 +34,10 @@ for i,m in enumerate(ms,1):
 
 def th(key,label): return f"<th class=coldoc data-col='{key}'>{label}</th>"
 
-html=f"""<!doctype html><html><head><meta charset=utf-8><title>50 funding mechanisms, ranked</title>
+html=f"""<!doctype html><html><head><meta charset=utf-8><title>Love.fund design space explorer</title>
 <meta name=viewport content="width=device-width, initial-scale=1">
 {B.HEAD}
-{B.social("/","50 ways to fund what matters","From savings circles to onchain funding: 50 mechanisms scored and ranked. Pick what matters to you and watch the ranking change.")}
+{B.social("/","Love.fund design space explorer","From savings circles to onchain funding: 50 mechanisms scored and ranked. Pick what matters to you and watch the ranking change.")}
 <style>{B.CSS}
 body{{font-size:18px;line-height:1.4;letter-spacing:-.01em;padding:0 24px 80px;max-width:1148px;margin:0 auto}}
 nav{{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}}
@@ -58,7 +58,7 @@ tbody tr:last-child td{{border-bottom:0}}
 td.d{{font-weight:600}}
 td.fit{{font-size:19px;font-weight:700}}
 tr.row{{cursor:pointer}}
-tr.row:hover{{background:var(--green) !important;color:var(--brown) !important}}
+tr.row:hover{{background:var(--blush) !important;color:var(--brown) !important}}
 #panel{{position:fixed;right:0;top:0;height:100%;width:min(480px,94vw);background:var(--beige);border-left:4px double var(--brown);padding:32px 28px 48px;overflow-y:auto;transform:translateX(100%);visibility:hidden;transition:transform .22s ease,visibility .22s;z-index:50}}
 #panel.open{{transform:none;visibility:visible}}
 #panel .x{{position:absolute;right:20px;top:14px;cursor:pointer;font-size:30px;line-height:1}}
@@ -89,7 +89,7 @@ tr.row:hover{{background:var(--green) !important;color:var(--brown) !important}}
 @media(prefers-reduced-motion:reduce){{#panel,#overlay{{transition:none}}}}
 </style></head><body>
 <nav>{B.LOCKUP}<a class=btn href="space3d.html">Compare dimensions \u2192</a></nav>
-<h1>Design space \u2014 50 mechanisms, <span class=hl>ranked</span></h1>
+<h1>Love.fund <span class=hl>design space</span> explorer</h1>
 <p class=sub>Pick what matters most to you and the ranking updates. <b>Click any column header</b> for what it means. <b>Click any row</b> for detail and what a pilot would look like.</p>
 <div id=controls>
   <div class=ctl-row>
